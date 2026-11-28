@@ -7,6 +7,10 @@ The owner requires local validation before upstream publication.
 - Do not push, merge, trigger deployment, or publish based on a general request to improve the site.
 - Preserve the Wiki rendering fixes while iterating on presentation.
 
+## Local preview browser
+
+Use Chrome or the ChatGPT in-app browser for local previews and browser checks. Never use Safari; the owner reserves it for personal work. If the permitted browsers are unavailable, report the limitation and leave Safari untouched.
+
 ## Protected standalone FIAT experience
 
 Never modify `fiat500L.html` or its presentation, scripts, photos, metadata, contact flow, or dependencies unless the owner specifically requests changes to this exact page. General requests to redesign, restyle, refactor, fix, or update the entire site do not authorize changes to it. Keep it excluded from shared navigation/theme migrations and preview-time HTML rewriting.

@@ -5,6 +5,7 @@ Run Web Tools' `npm run build` first, then: python3 scripts/preview-site.py
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import re
 from threading import Thread
 from urllib.parse import unquote, urlsplit
 
@@ -80,12 +81,41 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         candidate = Path(self.translate_path(self.path))
         if candidate.is_dir():
             candidate = candidate / 'index.html'
+        if candidate.is_file() and candidate.suffix in ('.mp3', '.m4a', '.mp4'):
+            return self.send_media(candidate)
         if candidate.is_file() and candidate.suffix == '.html':
             html = candidate.read_text()
             if candidate.name != 'fiat500L.html':
                 html = html.replace('</head>', PREVIEW_SCRIPT + '</head>', 1)
             return self.send_html(html)
         return super().do_GET()
+
+    def send_media(self, path):
+        # Safari media seeking/playback uses byte-range requests in local previews.
+        size = path.stat().st_size
+        start, end = 0, size - 1
+        requested = self.headers.get('Range', '')
+        match = re.fullmatch(r'bytes=(\d*)-(\d*)', requested)
+        partial = bool(match and any(match.groups()))
+        if partial:
+            first, last = match.groups()
+            start = int(first) if first else max(0, size - int(last))
+            end = min(int(last), size - 1) if first and last else size - 1
+            if start >= size or start > end:
+                self.send_response(416)
+                self.send_header('Content-Range', f'bytes */{size}')
+                self.end_headers()
+                return
+        self.send_response(206 if partial else 200)
+        self.send_header('Content-Type', self.guess_type(str(path)))
+        self.send_header('Accept-Ranges', 'bytes')
+        if partial:
+            self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+        self.send_header('Content-Length', str(end - start + 1))
+        self.end_headers()
+        with path.open('rb') as media:
+            media.seek(start)
+            self.wfile.write(media.read(end - start + 1))
 
     def send_html(self, html):
         data = html.encode()

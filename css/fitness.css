@@ -170,3 +170,25 @@
 .fit-model-guide > summary { padding: 12px 0; cursor: pointer; font-weight: 650; }
 .fit-gif-step-controls { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 16px; }
 .fit-gif-step-note { border-left: 3px solid var(--fit-accent); margin: 12px 16px !important; padding: 10px 12px !important; background: var(--fit-soft); font-size: .9rem; }
+
+/* Shared narrated lessons: image, captions and controls share one stage index. */
+.fit-lesson { overflow: hidden; border: 1px solid var(--fit-border); border-radius: 14px; background: var(--fit-surface); }
+.fit-lesson-header { padding: 20px 20px 10px; }
+.fit-lesson-header h2 { margin: 8px 0; }
+.fit-lesson-image { display: block; width: 100%; max-height: clamp(180px, 38vh, 360px); object-fit: contain; background: #bcb8b2; }
+.fit-lesson-caption { padding: 20px; background: var(--fit-soft); }
+.fit-lesson-caption h3 { margin: 8px 0 12px; }
+.fit-lesson-caption > p:last-child { min-height: 5em; margin: 0; font-size: 1rem; line-height: 1.7; }
+.fit-lesson-controls { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 20px 0; }
+.fitness-app [data-lesson-play] { background: var(--fit-accent); color: var(--fit-accent-text); font-weight: 650; }
+.fit-lesson-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 20px 8px; font-size: .85rem; }
+.fit-lesson-settings label { display: inline-flex; align-items: center; gap: 8px; }
+.fit-lesson-settings input { width: 18px; height: 18px; }
+.fit-lesson-settings select { padding: 6px; background: var(--fit-bg); border: 1px solid var(--fit-border); border-radius: 6px; color: var(--fit-text); }
+.fit-lesson > [data-lesson-status], .fit-lesson > [data-lesson-visual] { padding: 0 20px; }
+.fit-lesson-transcript { margin: 16px 20px 20px; }
+.fit-lesson-transcript summary, .fit-lesson-extra > summary { padding: 12px 0; cursor: pointer; font-weight: 650; }
+.fit-lesson-transcript ol { padding-left: 20px; }
+.fit-lesson-transcript li { padding: 8px 0; }
+.fit-lesson-extra { margin-top: 18px; }
+@media (max-width: 600px) { .fit-lesson-controls button { flex: 1 1 auto; } .fit-lesson-caption { padding: 16px; } }
