@@ -249,3 +249,87 @@ python3 scripts/build-fitness-gifs.py --exercise single-leg-squat-hold
 ```
 
 The converter emits eight separate still frames for manual navigation and preserves the other exercises' assets. `gifFrameDurationsMs` and `gifManualSteps` are guide metadata; exercise IDs, hold duration, workout timing and saved sessions are unchanged.
+
+## Reverse-lunge narrated pilot (local review)
+
+The reverse-lunge detail now offers an eight-stage lesson before the existing GIF and picture reference. `lessons.mjs` owns stage titles, side labels and shared narration/caption text. `lesson-view.mjs` renders controls and a full transcript; `lesson.mjs` owns playback and cleanup. `lesson-media.mjs` records generated local image/audio paths, dimensions, durations and text hashes.
+
+The source sheet is `assets/images/fitness/reverse-lunge-lesson-v1.png`. It was generated with the built-in image tool using the previous reverse-lunge sheet as an instructor/style reference; the exact prompt is saved in `docs/reverse-lunge-lesson-prompt.txt`. The new source and original GIFs are preserved separately. Eight full-body poses show stance, right step back, left-front lowering, rising, reset, left step back, right-front lowering, and return. Orange marks the left ankle; blue marks the right. The bands identify sides and are not required equipment.
+
+`assets/media/fitness/lessons/reverse-lunge/` contains eight JPEGs and eight MP3 narration clips. The pilot uses macOS Samantha at 155 words/minute, synthesized locally with `say`, then converted using FFmpeg. The narration contains about 54 seconds of speech, plus brief gaps between stages. Audio is self-hosted; there are no runtime speech-service requests. Rebuild on macOS with Pillow, FFmpeg, and Samantha available:
+
+```sh
+python3 scripts/build-fitness-lesson.py
+```
+
+Each stage remains visible until its audio ends. Play/pause preserves audio position; previous/next selects a still and pauses playback; Replay this step explains only the selected stage. Restart returns to the first stage. Narration can be disabled for caption-based progression; users can also remain entirely manual. The complete transcript remains accessible without audio. Hiding the page pauses the lesson; route disposal releases audio and timers. Workout timers, saved progress, exercise IDs and prescriptions are unchanged. The local preview supports media byte ranges for browser playback/seeking.
+
+DOM integration tests cover synchronization, pause/resume, manual selection, completion, single-step replay, hidden tabs, narration failures, captions-only progression, and cancellation of stale playback during image loading. The owner should review voice pacing and the completed exercise library locally before approving publication. See the Chrome verification notes below.
+
+
+## Narrated exercise library (local review)
+
+All 28 exercises now have eight teaching stages with spoken explanations, matching
+captions, manual previous/next controls, single-step replay, slower narration and
+full transcripts. The reverse-lunge pilot retains its dedicated eight-pose sheet.
+The remaining lessons use their reviewed catalog sheets: most reuse two key poses,
+bird dog and step jacks use four, and single-leg squat hold uses its existing eight.
+Eight teaching stages do **not** imply eight distinct motion frames. The player
+shows the source-pose label separately from the current explanation and explicitly
+labels described transitions, opposite sides and alternatives where appropriate.
+No new continuous movement video has been produced.
+
+Content and behavior are separated:
+
+- `lesson-plans.mjs`: exercise-specific teaching stages and source-frame indexes.
+- `lessons.mjs`: catalog source/grid metadata, hold classification, visual notes,
+  completion guidance and the preserved reverse-lunge pilot. The detailed
+  single-leg squat-hold script comes from its existing reviewed `demo-guides.mjs`
+  stages, with duration wording adapted to the current workout.
+- `lesson-view.mjs` and `lesson.mjs`: shared accessible markup and playback.
+- `lesson-media.mjs`: generated file paths, dimensions, clip lengths, source-grid
+  metadata and hashes for source images, text, generated images and audio.
+
+Hold lessons teach setup, steady breathing, holding and controlled release. Other
+lessons explain full repetitions, alternating turns, leg switches or route lengths
+as appropriate. Shared narration refers to the current workout target rather than
+baking circuit-specific doses into audio. Existing catalog and station prescriptions
+remain authoritative; lessons neither start nor advance workout clocks or scores.
+The original reverse-lunge pilot still mentions its existing eight-per-side target.
+Audio loads only on explicit playback, and lesson imagery is loaded on its exercise
+screen; opening the library does not fetch all narration. Source-pose JPEGs are
+shared between stages instead of duplicating the same picture eight times.
+
+Build on macOS using Python/Pillow (`scripts/requirements-fitness-gifs.txt`), Node,
+FFmpeg/ffprobe and the Samantha voice. All audio synthesis is local:
+
+```sh
+python3 scripts/build-fitness-lesson.py
+python3 scripts/build-fitness-lesson.py --exercise squat
+python3 scripts/build-fitness-lesson.py --check
+node --test tests/fitness/*.test.mjs tests/wiki/*.test.cjs
+```
+
+The builder reuses unchanged audio and images. Changing caption text regenerates
+only its narration; changing a source sheet, grid or crop profile regenerates the
+images that use it. `--check` requires only Python and Node and fails on missing or
+stale media. There is no runtime speech-service dependency.
+
+Local review starts at `http://127.0.0.1:8766/fitness.html#library` while
+`scripts/preview-site.py` is running. Useful samples include `#exercise/squat`,
+`#exercise/side-plank`, `#exercise/bird-dog`, `#exercise/plank-up-down` and
+`#exercise/single-leg-squat-hold`. Review actual voice pacing and mobile readability
+before publication. Changes remain local until the owner approves this revision.
+
+
+### Chrome verification
+
+The final local review used native Chrome controls because the browser access host
+for Chrome and the ChatGPT in-app browser was unavailable. Safari was not used.
+Chrome confirmed spoken playback, synchronized picture/caption advancement,
+manual-step pausing, automatic pausing when the page becomes hidden, and completion
+of a forearm-plank lesson with hold-specific guidance. The phone preview at
+390 pixels wide confirmed wrapped captions and usable playback/step controls.
+The lesson introduction was shortened, image height now adapts to the viewport,
+and the Fitness footer describes narrated lessons alongside the GIF references.
+The console showed no runtime messages during these checks.

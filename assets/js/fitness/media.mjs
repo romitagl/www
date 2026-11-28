@@ -1,4 +1,5 @@
 import { mountModelDemo } from './model-demo.mjs';
+import { mountLesson } from './lesson.mjs';
 import { mountGifDemo } from './gif-demo.mjs';
 /** Native video lifecycle is independent of workout timers and scoring. */
 export function mountDemo(container) {
@@ -16,6 +17,7 @@ export function mountDemo(container) {
   }
   const video = figure.querySelector('[data-demo-video]');
   const disposeGif = mountGifDemo(figure);
+  const disposeLesson = mountLesson(figure);
   // Optional 3D assets are fetched only when their disclosure is opened.
   const modelDetails = figure.querySelector('[data-model-details]');
   let disposeModel = () => {};
@@ -39,6 +41,7 @@ export function mountDemo(container) {
   speed?.addEventListener('change', onSpeed);
   document.addEventListener('visibilitychange', onVisibility);
   return () => {
+    disposeLesson();
     disposeGif();
     disposeModel();
     modelDetails?.removeEventListener('toggle', loadModel);
