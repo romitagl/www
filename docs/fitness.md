@@ -76,3 +76,13 @@ Safari desktop and 390 × 844 responsive checks covered the Wiki entry point, 3D
 ## Animated sample guides
 
 Every exercise detail now includes an opt-in GIF sequence generated from its existing pose sheet. `demo-gifs.mjs` is generated asset metadata; `gif-demo.mjs` owns playback, still-image fallback, visibility/disposal cleanup, and finite hold sequences. GIF playback is independent of sessions, scores, and timers. Original numbered pictures and written cues remain available. See `docs/fitness-media.md` for generation, fidelity limits, asset budgets, and verification.
+
+## Four-week calisthenics foundation
+
+Open `fitness.html#calisthenics` using the new fitness navigation tab or the workout-selection callout. This is an original beginner/returning A/B plan, with a suggested Monday/Wednesday/Friday rhythm over four weeks; the first week may use two sessions. Week labels are not calendar deadlines. Exercises use straight sets, not the existing circuit-round engine. Weeks 1–2 use two sets, and weeks 3–4 allow two or three sets, chosen before beginning the warm-up confirmation.
+
+The plan includes warm-up/cooldown confirmation, exact variation cues, easier options, progression guidance, actual per-set repetitions or seconds, separate left/right counts, and an optional 90-second recovery timer. The plan needs no specialist equipment: bird dog replaces band rows, and reverse lunges replace stationary split squats to match the existing demonstrations. Each card shows a local exercise picture and an expandable version of the same narrated lesson, GIF reference and numbered picture guide used elsewhere on the site. Pictures show the base exercise; wall push-ups, knee-supported side planks and paused bridges have explicit variation notes. Each card mounts and disposes its own media controls.
+
+`calisthenics-core.mjs` owns the schedule, content, transitions and storage validation; `calisthenics.mjs` owns the route UI and timer lifecycle. Completed and unfinished sessions persist separately under `romitagl.fitness.calisthenics.v2`, leaving existing circuit journals intact. Calisthenics logs are reviewed within the plan, not the circuit journal. Storage denial falls back to memory for the page lifetime. Recovery pauses on visibility changes or route disposal and resets on reload. A timer never completes a set. Saved data is validated before rendering, and each session is counted only after explicit cooldown confirmation.
+
+The earlier band-based draft key (`romitagl.fitness.calisthenics.v1`) is preserved and displayed as a read-only earlier-plan log if present. It is not relabeled or counted towards the revised programme, so band rows and split squats cannot silently become bird dogs or reverse lunges.

@@ -33,6 +33,9 @@ assert.match(read('index.html'), /id="fitness" aria-labelledby="fitness-title"/)
 assert.match(read('index.html'), /href="fitness.html"/);
 assert.doesNotMatch(read('wiki.html'), /role="tab" data-tab="fitness"/);
 assert.match(read('fitness.html'), /href="index.html#fitness"/);
+assert.match(read('fitness.html'), /href="#calisthenics" data-fit-nav="calisthenics"/);
+assert.match(read('assets/js/fitness/app.mjs'), /section === 'calisthenics'/);
+assert.match(read('assets/js/fitness/app.mjs'), /disposeActivity = mountCalisthenics\(view\)/);
 assert.doesNotMatch(read('fitness.html'), /wiki.html#fitness/);
 // Exercise the real legacy redirect on initial load and later hash changes.
 const callbacks = [];

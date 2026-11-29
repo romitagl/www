@@ -101,7 +101,7 @@ def main():
             if parser is None:
                 parser = Links(); parser.feed(target.read_text())
             if unquote(url.fragment) not in parser.ids:
-                if target.name == 'fitness.html' and url.fragment in ('circuits', 'library', 'progress'):
+                if target.name == 'fitness.html' and url.fragment in ('circuits', 'calisthenics', 'library', 'progress'):
                     note = 'Application hash route (checked by fitness integration checks)'
                 else: state = 'fail'; note = 'Missing fragment target'
         local.append({'source':owner,'reference':value,'state':state,'note':note})
