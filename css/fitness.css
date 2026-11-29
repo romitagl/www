@@ -192,3 +192,42 @@
 .fit-lesson-transcript li { padding: 8px 0; }
 .fit-lesson-extra { margin-top: 18px; }
 @media (max-width: 600px) { .fit-lesson-controls button { flex: 1 1 auto; } .fit-lesson-caption { padding: 16px; } }
+
+/* Four-week calisthenics plan; preserve the existing Rider Fit palette. */
+.fit-cali-hero { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; align-items: center; padding: 30px; background: var(--fit-soft); border-radius: 14px; }
+.fit-cali-score { text-align: center; }
+.fit-cali-score > strong { font-size: 4rem; line-height: 1; letter-spacing: -.05em; }
+.fit-cali-score > strong span { font-size: 1.5rem; color: var(--fit-muted); }
+.fit-cali-score progress { accent-color: #628332; width: 100%; max-width: 240px; height: 12px; }
+.fit-cali-storage { font-size: .875rem; color: var(--fit-muted); padding: 12px 0; }
+.fit-cali-guide { margin-bottom: 28px; padding: 18px; border: 1px solid var(--fit-border); border-radius: 12px; }
+.fit-cali-guide summary, .fit-cali-exercises summary { cursor: pointer; min-height: 44px; align-content: center; font-weight: 650; }
+.fit-cali-weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.fit-cali-weeks .fit-card { padding: 18px; }
+.fitness-app .fit-cali-slot { display: flex; justify-content: space-between; width: 100%; gap: 10px; text-align: left; padding: 12px; margin: 5px 0; font-size: .875rem; }
+.fit-cali-slot strong { display: block; }
+.fit-cali-slot > span:last-child { font-size: .875rem; color: var(--fit-muted); }
+.fitness-app .fit-cali-slot[aria-pressed="true"] { border-color: var(--fit-text); background: var(--fit-soft); }
+.fit-cali-session { margin-top: 36px; scroll-margin-top: 20px; }
+.fit-cali-session [data-cali-heading] { scroll-margin-top: 24px; }
+.fit-cali-exercises { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.fit-cali-exercises .fit-eyebrow { font-size: .875rem; }
+.fit-cali-target { font-weight: 650; }
+.fit-cali-current { border: 2px solid var(--fit-text); }
+.fit-cali-exercises form { width: 100%; border-top: 1px solid var(--fit-border); margin-top: 18px; padding-top: 14px; }
+.fit-cali-exercises label, .fit-cali-preparation label { display: flex; flex-direction: column; gap: 6px; font-size: .875rem; }
+.fit-cali-values { display: flex; gap: 12px; margin-top: 12px; }
+.fit-cali-values label { flex: 1; min-width: 0; }
+.fit-cali-values input { width: 100%; box-sizing: border-box; }
+.fit-cali-log { padding-left: 22px; font-size: .875rem; overflow-wrap: anywhere; }
+.fit-cali-log li { margin: 8px 0; }
+.fit-cali-rest { padding: 22px; background: var(--fit-soft); border-radius: 12px; margin: 24px 0; }
+.fit-cali-rest output { display: block; font-size: 2.5rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 1050px) { .fit-cali-weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .fit-cali-hero, .fit-cali-weeks, .fit-cali-exercises { grid-template-columns: 1fr; } .fit-cali-hero { padding: 22px; } .fit-cali-score { text-align: left; } .fit-cali-values { flex-wrap: wrap; } }
+.fit-cali-visual { width: 100%; margin: 12px 0; background: var(--fit-soft); border-radius: 10px; overflow: hidden; }
+.fit-cali-visual img { display: block; width: 100%; height: auto; }
+.fit-cali-demo { width: 100%; margin: 8px 0; }
+.fit-cali-demo .fit-demo { margin: 12px 0; }
+.fit-cali-demo .fit-lesson-header h2 { font-size: 1.3rem; }
+.fit-cali-demo .fit-step-board { grid-template-columns: 1fr; }

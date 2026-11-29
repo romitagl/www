@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrix animation lab | romitagl.com</title>
+  <meta name="description" content="An interactive code lab explaining Matrix digital rain, a blinking terminal cursor and simulated command typing with Canvas, CSS and JavaScript.">
+  <link rel="stylesheet" href="css/matrix-lab.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <script src="assets/js/matrix-lab.js" defer></script>
+  <script src="components.js" defer></script>
+</head>
+<body class="studio-page matrix-page">
+  <div class="studio-shell" data-component="navigation"><header><a class="wordmark" href="index.html">romitagl<span>.lab</span></a><a href="#implementation">How it works ↗</a></header></div>
+  <main>
+    <section class="intro"><p class="eyebrow">Experiment 01 / Motion &amp; code</p><h1>A little digital rain.<br>A living command line.</h1><p>Two classic effects, built from first principles. Change the pace, watch the behaviour, then explore the implementation.</p></section>
+    <section class="playground" aria-labelledby="demo-title">
+      <div class="panel-bar"><h2 id="demo-title">Matrix / live simulation</h2><span id="motion-status">Initialising</span></div>
+      <div class="stage">
+        <canvas id="rain" aria-hidden="true"></canvas>
+        <span class="stage-caption">CANVAS / DIGITAL RAIN</span>
+      </div>
+      <div class="controls"><button id="toggle-motion" type="button" aria-pressed="false">Pause animations</button><button id="restart-terminal" type="button">Replay commands</button><label for="rain-speed">Rain speed <output id="speed-value" for="rain-speed">1.0×</output><input id="rain-speed" type="range" min="0.25" max="2" step="0.25" value="1"></label></div>
+      <p class="motion-note" id="motion-note">Pause freezes the rain, typing and cursor. Animation also stops while this tab is hidden.</p>
+      <noscript><p class="motion-note">JavaScript is required for this live demo. The implementation notes below work without it.</p></noscript>
+    </section>
+    <section class="terminal-panel" aria-labelledby="terminal-title">
+      <div class="panel-bar"><h2 id="terminal-title">Terminal / command typing</h2><span>HTML + CSS</span></div>
+        <div class="terminal" aria-label="Simulated terminal. Commands are visual examples, not executed.">
+          <div class="terminal-bar"><span aria-hidden="true">● ● ●</span><span>visitor@matrix — demo shell</span></div>
+          <div class="terminal-body"><p class="terminal-note">MATRIX LAB / CONNECTION ESTABLISHED<br>Simulated commands. Nothing runs on your computer.</p><div id="terminal-history" aria-hidden="true"></div><div class="prompt-line" aria-hidden="true"><span class="prompt">visitor@matrix:~$</span> <span id="typed-command"></span><span class="cursor"></span></div></div>
+        </div>
+    </section>
+    <section id="implementation" class="implementation" aria-labelledby="implementation-title"><p class="eyebrow">Under the surface</p><h2 id="implementation-title">One frame at a time.</h2><p class="section-intro">The rain paints pixels. The terminal updates text. They share a clock, but keep their state separate.</p>
+      <div class="explanations">
+        <article><span class="number">01 / CANVAS</span><h3>Falling characters</h3><p>Divide the screen into columns. Give each column a vertical position and a slightly different speed. On each frame, move its head down and draw a random glyph.</p><p>A translucent black rectangle darkens the previous frame instead of erasing it. That repeated fade creates the trail; a bright head and green characters create depth.</p><pre><code>// Fade existing pixels, then draw the next heads.
+ctx.fillStyle = `rgba(3, 9, 7, ${fade})`;
+ctx.fillRect(0, 0, width, height);
+for (const stream of streams) {
+  stream.y += stream.speed * seconds * speed;
+  ctx.fillText(randomGlyph(), stream.x, stream.y);
+}</code></pre><p><strong>Try it:</strong> lower the fade opacity for longer trails. Increase the glyph size for fewer, wider columns. Use elapsed seconds, rather than pixels per frame, to keep movement consistent across displays.</p></article>
+        <article><span class="number">02 / HTML + CSS</span><h3>A prompt that feels alive</h3><p>The prompt is real HTML. JavaScript reveals one character at a time with <code>textContent</code>, waits, adds a response and starts the next command. The cursor is a separate span with a stepped CSS animation.</p><pre><code>typed.textContent = command.slice(0, characterCount);
+
+.cursor {
+  animation: blink 1s steps(1, end) infinite;
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}</code></pre><p><strong>Try it:</strong> change the command list or character delay. Keep output in a separate element so the cursor stays beside the active command. These are scripted examples, not a real shell.</p></article>
+      </div>
+      <details class="engineering"><summary>Implementation decisions &amp; reuse checklist</summary><ul><li><strong>One clock:</strong> <code>requestAnimationFrame</code> supplies elapsed time to both effects. The demo caps rendering at 30 fps and avoids catching up after a hidden tab.</li><li><strong>Sharp Canvas:</strong> a <code>ResizeObserver</code> measures the stage. The backing bitmap uses device pixel ratio, capped at 2; drawing coordinates stay in CSS pixels.</li><li><strong>Motion preferences:</strong> reduced-motion users start with a static scene. They can explicitly opt in with Play. Pause stops both JavaScript updates and the CSS cursor.</li><li><strong>Readable content:</strong> the terminal uses an opaque background. Decorative animation is hidden from assistive technology; there is no live announcement for each typed character.</li><li><strong>Bounded state:</strong> only eight history entries are retained. One frame callback is active at a time; replay resets terminal state without starting another loop.</li><li><strong>Reuse:</strong> copy the three files, preserve the element IDs or adapt the selectors, and edit the configuration and command list at the top of the script.</li></ul></details>
+      <nav class="source-links" aria-label="Animation source files"><a href="assets/js/matrix-lab.js">Read the JavaScript ↗</a><a href="css/matrix-lab.css">Read the CSS ↗</a><a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial">Canvas documentation ↗</a></nav>
+    </section>
+  <p class="lab-note">Built with Canvas, CSS and plain JavaScript. No packages. No command execution.</p></main>
+  <div class="studio-shell" data-component="footer"></div>
+</body>
+</html>

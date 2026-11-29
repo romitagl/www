@@ -3,6 +3,7 @@ import { createStore } from './storage.mjs';
 import { advanceSession, completionRecord, createSession, formatTime, sessionPosition, validRounds, WARMUP_SECONDS, COOLDOWN_SECONDS, REST_SECONDS } from './session.mjs';
 import { mountDemo } from './media.mjs';
 import { mountAmrap } from './amrap.mjs';
+import { mountCalisthenics } from './calisthenics.mjs';
 import { circuitView, circuitsView, exerciseView, libraryView, progressView, sessionView } from './views.mjs';
 
 const root = document.querySelector('.fitness-app');
@@ -87,6 +88,7 @@ function render({ focus = false } = {}) {
   else if (section === 'exercise' && exerciseById[id]) { content = exerciseView(exerciseById[id], from); selectedNav = 'library'; }
   else if (section === 'library') content = libraryView();
   else if (section === 'amrap') { content = ''; selectedNav = 'circuits'; }
+  else if (section === 'calisthenics') content = '<h1>Calisthenics</h1>';
   else if (section === 'progress') { content = progressView(store.state, justCompleted, deletePending); justCompleted = false; }
   else if (section === 'session') { content = sessionView(active); selectedNav = 'circuits'; }
   else if (section === 'circuits') content = circuitsView(store.state);
@@ -96,7 +98,10 @@ function render({ focus = false } = {}) {
     if (link.dataset.fitNav === selectedNav) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  if (section === 'amrap') {
+  if (section === 'calisthenics') {
+    disposeDemo = () => {};
+    disposeActivity = mountCalisthenics(view);
+  } else if (section === 'amrap') {
     disposeDemo = () => {};
     disposeActivity = mountAmrap(view, store.state.amrapSession, {
       onSave: amrapSession => update({ amrapSession }),
