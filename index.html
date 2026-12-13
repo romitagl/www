@@ -16,7 +16,67 @@
   <link rel="stylesheet" href="css/home.css">
   <script src="components.js" defer></script>
   <script src="assets/js/home.js" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "url": "https://romitagl.com/", "name": "romitagl.com \u2014 Tools, experiments & local stories", "description": "Free browser tools, interactive learning, practical guides, and a vintage FIAT 500 experience in Alessandria and Monferrato.", "hasPart": [{"@type": "WebApplication", "name": "PDF & Image Merger", "url": "https://web-tools.romitagl.com/pdf-merger/"}, {"@type": "WebApplication", "name": "PDF Compressor", "url": "https://web-tools.romitagl.com/pdf-compressor/"}, {"@type": "WebApplication", "name": "Animated GIF Maker", "url": "https://web-tools.romitagl.com/gif-maker/"}, {"@type": "WebApplication", "name": "Video Speed Controller", "url": "https://web-tools.romitagl.com/video-speed-controller/"}, {"@type": "WebApplication", "name": "QR Code Generator & Scanner", "url": "https://web-tools.romitagl.com/qr-code-tool/"}, {"@type": "WebApplication", "name": "Code Formatter", "url": "https://web-tools.romitagl.com/code-formatter/"}, {"@type": "WebApplication", "name": "Base64 Encoder/Decoder", "url": "https://web-tools.romitagl.com/base64-encoder-decoder/"}, {"@type": "WebApplication", "name": "CIDR Subnet Calculator", "url": "https://web-tools.romitagl.com/cidr-calculator/"}, {"@type": "WebApplication", "name": "Website Scraper", "url": "https://web-tools.romitagl.com/website-scraper/"}]}</script>
+  <script id="homepage-schema" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://romitagl.com/",
+      "name": "romitagl.com — Tools, experiments & local stories",
+      "description": "Free browser tools, interactive learning, practical guides, and a vintage FIAT 500 experience in Alessandria and Monferrato.",
+      "hasPart": [
+        {
+          "@type": "WebApplication",
+          "name": "PDF & Image Merger",
+          "url": "https://web-tools.romitagl.com/pdf-merger/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "PDF Splitter",
+          "url": "https://web-tools.romitagl.com/pdf-splitter/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "PDF Compressor",
+          "url": "https://web-tools.romitagl.com/pdf-compressor/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Animated GIF Maker",
+          "url": "https://web-tools.romitagl.com/gif-maker/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Video Speed Controller",
+          "url": "https://web-tools.romitagl.com/video-speed-controller/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "QR Code Generator & Scanner",
+          "url": "https://web-tools.romitagl.com/qr-code-tool/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Code Formatter",
+          "url": "https://web-tools.romitagl.com/code-formatter/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Base64 Encoder/Decoder",
+          "url": "https://web-tools.romitagl.com/base64-encoder-decoder/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "CIDR Subnet Calculator",
+          "url": "https://web-tools.romitagl.com/cidr-calculator/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Website Scraper",
+          "url": "https://web-tools.romitagl.com/website-scraper/"
+        }
+      ]
+    }
+  </script>
 </head>
 <body class="studio-page hub-page">
   <a class="studio-skip" href="#main-content">Skip to content</a>
@@ -46,7 +106,6 @@
           <article class="spotlight">
             <div class="spotlight-head">
               <span>TOOL SPOTLIGHT</span>
-              <span>01 / 09</span>
             </div>
             <div class="file-stack" aria-hidden="true">
               <div class="file">
@@ -79,7 +138,7 @@
               <h2>Your everyday toolkit</h2>
               <p>Pick a task. Get it done. No account needed.</p>
             </div>
-            <span class="pill">9 free browser tools ↗</span>
+            <span class="pill" data-tool-count>10 free browser tools ↗</span>
           </div>
           <div class="tool-controls">
             <label class="search">
@@ -87,6 +146,7 @@
               <input id="tool-search" type="search" aria-label="Search tools" placeholder="Find a tool…">
             </label>
             <div class="filters" aria-label="Filter tools">
+              <!-- BEGIN GENERATED TOOL FILTERS -->
               <button type="button" data-filter="All" aria-pressed="true">All</button>
               <button type="button" data-filter="Documents" aria-pressed="false">Documents</button>
               <button type="button" data-filter="Media" aria-pressed="false">Media</button>
@@ -94,134 +154,122 @@
               <button type="button" data-filter="Network" aria-pressed="false">Network</button>
               <button type="button" data-filter="Experimental · Beta" aria-pressed="false">Experimental</button>
               <button type="button" data-filter="Developer" aria-pressed="false">Developer</button>
+              <!-- END GENERATED TOOL FILTERS -->
             </div>
           </div>
           <div class="tools">
-            <a class="tool" data-category="Documents" href="https://web-tools.romitagl.com/pdf-merger/">
+            <!-- BEGIN GENERATED TOOL CARDS -->
+            <a class="tool" data-category="Documents" data-search="Merge PDF Images to PDF" href="https://web-tools.romitagl.com/pdf-merger/">
               <div class="tool-top">
                 <span class="tool-icon">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V6z"/>
-                    <path d="M14 2v4h4M8 10h4M8 14h5M9 22h11a2 2 0 0 0 2-2V9"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V6z"/><path d="M14 2v4h4M8 10h4M8 14h5M9 22h11a2 2 0 0 0 2-2V9"/></svg>
                 </span>
                 <span class="arrow">↗</span>
               </div>
-              <h3>PDF & Image Merger</h3>
-              <p>Combine PDFs and images into one document.</p>
+              <h3>PDF &amp; Image Merger</h3>
+              <p>Combine PDFs and images into one document, with files sorted by filename.</p>
               <small>Documents</small>
             </a>
-            <a class="tool" data-category="Documents" href="https://web-tools.romitagl.com/pdf-compressor/">
+            <a class="tool" data-category="Documents" data-search="Split PDF Extract pages" href="https://web-tools.romitagl.com/pdf-splitter/">
               <div class="tool-top">
                 <span class="tool-icon">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 11l3 3 3-3M12 9v5M9 19l3-3 3 3"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/></svg>
+                </span>
+                <span class="arrow">↗</span>
+              </div>
+              <h3>PDF Splitter</h3>
+              <p>Save each page of a PDF as its own file. Export every page or choose the pages you need.</p>
+              <small>Documents</small>
+            </a>
+            <a class="tool" data-category="Documents" data-search="Reduce size Scanned PDFs" href="https://web-tools.romitagl.com/pdf-compressor/">
+              <div class="tool-top">
+                <span class="tool-icon">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 11l3 3 3-3M12 9v5M9 19l3-3 3 3"/></svg>
                 </span>
                 <span class="arrow">↗</span>
               </div>
               <h3>PDF Compressor</h3>
-              <p>Reduce scanned and image-heavy PDFs locally.</p>
+              <p>Reduce scanned and image-heavy PDFs with quality presets and optional grayscale.</p>
               <small>Documents</small>
             </a>
-            <a class="tool" data-category="Media" href="https://web-tools.romitagl.com/gif-maker/">
+            <a class="tool" data-category="Media" data-search="Images to GIF Video to GIF" href="https://web-tools.romitagl.com/gif-maker/">
               <div class="tool-top">
                 <span class="tool-icon">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="3"/>
-                    <path d="m10 8 6 4-6 4zM3 7h3M3 12h3M3 17h3M18 7h3M18 12h3M18 17h3"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m10 8 6 4-6 4zM3 7h3M3 12h3M3 17h3M18 7h3M18 12h3M18 17h3"/></svg>
                 </span>
                 <span class="arrow">↗</span>
               </div>
               <h3>Animated GIF Maker</h3>
-              <p>Turn images or a video clip into a GIF.</p>
+              <p>Turn images or a video clip into a GIF. Adjust timing, size, and looping before downloading.</p>
               <small>Media</small>
             </a>
-            <a class="tool" data-category="Media" href="https://web-tools.romitagl.com/video-speed-controller/">
+            <a class="tool" data-category="Media" data-search="Slow motion Fast-forward" href="https://web-tools.romitagl.com/video-speed-controller/">
               <div class="tool-top">
                 <span class="tool-icon">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 18a9 9 0 1 1 16 0M5 8l2 2M12 3v3M19 8l-2 2M12 16l5-5"/>
-                    <circle cx="12" cy="16" r="2"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M5 8l2 2M12 3v3M19 8l-2 2M12 16l5-5"/><circle cx="12" cy="16" r="2"/></svg>
                 </span>
                 <span class="arrow">↗</span>
               </div>
               <h3>Video Speed Controller</h3>
-              <p>Preview slow-motion and fast-forward effects.</p>
+              <p>Adjust video speed for slow motion or fast-forward effects, with a local preview.</p>
               <small>Media</small>
             </a>
-            <a class="tool" data-category="QR codes" href="https://web-tools.romitagl.com/qr-code-tool/">
+            <a class="tool" data-category="QR codes" data-search="Generate Scan" href="https://web-tools.romitagl.com/qr-code-tool/">
               <div class="tool-top">
                 <span class="tool-icon">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h3v3h-3zM21 15v3M18 21h3M12 3v3M3 12h3M12 12h3M12 18v3"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h3v3h-3zM21 15v3M18 21h3M12 3v3M3 12h3M12 12h3M12 18v3"/></svg>
                 </span>
                 <span class="arrow">↗</span>
               </div>
-              <h3>QR Code Generator & Scanner</h3>
-              <p>Create Wi-Fi, URL, and contact codes. Scan with a camera or image.</p>
+              <h3>QR Code Generator &amp; Scanner</h3>
+              <p>Create QR codes for URLs, text, Wi-Fi, and contacts. Scan with your camera or an image.</p>
               <small>QR codes</small>
             </a>
-            <a class="tool" data-category="Developer" href="https://web-tools.romitagl.com/code-formatter/">
+            <a class="tool" data-category="Developer" data-search="Beautify code Syntax highlighting" href="https://web-tools.romitagl.com/code-formatter/">
               <div class="tool-top">
                 <span class="tool-icon">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg>
                 </span>
                 <span class="arrow">↗</span>
               </div>
               <h3>Code Formatter</h3>
-              <p>Beautify and highlight code in your browser.</p>
+              <p>Format and highlight HTML, CSS, JavaScript, JSON, and more in your browser.</p>
               <small>Developer</small>
             </a>
-            <a class="tool" data-category="Developer" href="https://web-tools.romitagl.com/base64-encoder-decoder/">
+            <a class="tool" data-category="Developer" data-search="Encode Decode" href="https://web-tools.romitagl.com/base64-encoder-decoder/">
               <div class="tool-top">
                 <span class="tool-icon">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 7h16M16 3l4 4-4 4M20 17H4M8 13l-4 4 4 4"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M16 3l4 4-4 4M20 17H4M8 13l-4 4 4 4"/></svg>
                 </span>
                 <span class="arrow">↗</span>
               </div>
               <h3>Base64 Encoder/Decoder</h3>
-              <p>Convert text to and from Base64.</p>
+              <p>Encode and decode Base64 text for development and everyday data conversion.</p>
               <small>Developer</small>
             </a>
-            <a class="tool" data-category="Network" href="https://web-tools.romitagl.com/cidr-calculator/">
+            <a class="tool" data-category="Network" data-search="Subnet planning IP ranges" href="https://web-tools.romitagl.com/cidr-calculator/">
               <div class="tool-top">
                 <span class="tool-icon">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="8" y="2" width="8" height="6" rx="1"/>
-                    <rect x="2" y="16" width="7" height="6" rx="1"/>
-                    <rect x="15" y="16" width="7" height="6" rx="1"/>
-                    <path d="M12 8v4M5 16v-4h14v4"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="6" rx="1"/><rect x="2" y="16" width="7" height="6" rx="1"/><rect x="15" y="16" width="7" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg>
                 </span>
                 <span class="arrow">↗</span>
               </div>
               <h3>CIDR Subnet Calculator</h3>
-              <p>Calculate subnet masks, addresses, and IP ranges.</p>
+              <p>Calculate subnet masks, network and broadcast addresses, and IP ranges.</p>
               <small>Network</small>
             </a>
-            <a class="tool" data-category="Experimental · Beta" href="https://web-tools.romitagl.com/website-scraper/">
+            <a class="tool" data-category="Experimental · Beta" data-search="Website to ZIP Network access" href="https://web-tools.romitagl.com/website-scraper/">
               <div class="tool-top">
                 <span class="tool-icon">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"/>
-                    <ellipse cx="12" cy="12" rx="4" ry="10"/>
-                    <path d="M2 12h20M4 6h16M4 18h16"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6h16M4 18h16"/></svg>
                 </span>
                 <span class="arrow">↗</span>
               </div>
               <h3>Website Scraper</h3>
-              <p>Archive website resources as a ZIP. Network and proxy restrictions apply.</p>
+              <p>Download website resources into a ZIP archive. Site restrictions may limit results; requests may use third-party proxies.</p>
               <small>Experimental · Beta</small>
             </a>
+            <!-- END GENERATED TOOL CARDS -->
           </div>
           <p class="empty" id="empty" hidden>No tools match. Try another search or category.</p>
           <p class="count" id="result-count" aria-live="polite">
