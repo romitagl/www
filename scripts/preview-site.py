@@ -3,7 +3,9 @@
 Run Web Tools' `npm run build` first, then: python3 scripts/preview-site.py
 """
 from functools import partial
+from html import escape
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
 from pathlib import Path
 import re
 from threading import Thread
@@ -46,12 +48,22 @@ def review_index():
              ('Rider Fit', '/fitness.html'), ('FIAT guide · EN', '/fiat500l-wiki.html'),
              ('Guida FIAT · IT', '/fiat500l-wiki-it.html'), ('FIAT experience', '/fiat500L.html'),
              ('About & contact', '/about.html'), ('Privacy', '/privacy.html'), ('Programming lab', '/programming.html')]
-    tools = [('All tools', '/'), ('PDF & Image Merger', '/pdf-merger/'), ('PDF Compressor', '/pdf-compressor/'),
-             ('Animated GIF Maker', '/gif-maker/'), ('Video Speed Controller', '/video-speed-controller/'),
-             ('QR Generator & Scanner', '/qr-code-tool/'), ('Code Formatter', '/code-formatter/'),
-             ('Base64', '/base64-encoder-decoder/'), ('CIDR Calculator', '/cidr-calculator/'), ('Website Scraper', '/website-scraper/')]
+    homepage = (WWW / 'index.html').read_text(encoding='utf-8')
+    schema = re.search(r'<script\b[^>]*\sid="homepage-schema"[^>]*>(.*?)</script>', homepage, re.DOTALL)
+    if not schema:
+        raise ValueError('Homepage structured data is missing from index.html')
+    tools = [('All tools', '/')]
+    for application in json.loads(schema[1])['hasPart']:
+        if application.get('@type') == 'WebApplication':
+            url = urlsplit(application['url'])
+            if url.scheme == 'https' and url.netloc == 'web-tools.romitagl.com':
+                tools.append((application['name'], url.path))
+
     def links(items, port):
-        return ''.join(f'<a href="http://127.0.0.1:{port}{path}">{title} <span>↗</span></a>' for title, path in items)
+        return ''.join(
+            f'<a href="http://127.0.0.1:{port}{escape(path)}">{escape(title)} <span>↗</span></a>'
+            for title, path in items
+        )
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local site review</title>
 <style>*{{box-sizing:border-box}}body{{margin:0;background:#101217;color:#f3f5fa;font:15px/1.6 system-ui,sans-serif}}main{{max-width:1050px;margin:auto;padding:48px 24px}}h1{{font-size:clamp(2.3rem,5vw,3.5rem);line-height:1.1;letter-spacing:-.055em}}p{{color:#a8afbd;max-width:740px}}.badge{{color:#c5f277;font-size:12px}}.columns{{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}}section{{padding:24px;border:1px solid #303540;border-radius:16px;background:#191c23}}h2{{font-size:20px;margin-top:0}}a{{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #303540;color:#f3f5fa;text-decoration:none}}a:hover,a:focus-visible{{color:#c5f277}}small{{display:block;color:#a8afbd;margin-top:28px}}@media(max-width:650px){{.columns{{grid-template-columns:1fr}}}}</style></head><body><main><span class="badge">LOCAL REVIEW · UNPUBLISHED</span><h1>Ready to explore.</h1><p>The approved sidebar layout, B's headline and tool spotlight, charcoal surfaces, lime actions, and teal/amber accents across romitagl.com and Web Tools.</p><p>Links between these two sites stay on the local versions. Wiki text uses the local Wiki snapshots. File tools run locally; external service links and the Website Scraper still access the internet when used.</p><div class="columns"><section><h2>Personal site</h2>{links(pages, PORTS['site'])}</section><section><h2>Web Tools</h2>{links(tools, PORTS['tools'])}</section></div><small>Resize your browser to review mobile layouts. No changes have been pushed or published. Rebuild Web Tools after editing its React/CSS source.</small></main></body></html>'''
 

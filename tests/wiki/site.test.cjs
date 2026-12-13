@@ -3,8 +3,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { JSDOM } = require('jsdom');
 
+const splitterUrl = 'https://web-tools.romitagl.com/pdf-splitter/';
+
 function page(filename) {
-  const dom = new JSDOM(fs.readFileSync(filename, 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ''), {
+  const dom = new JSDOM(fs.readFileSync(filename, 'utf8'), {
     url: `https://romitagl.com/${filename}`, runScripts: 'outside-only', pretendToBeVisual: true,
   });
   const win = dom.window;
@@ -25,6 +27,8 @@ test('all site pages share a working sidebar and mobile disclosure, with active 
     const nav = win.document.querySelector('.site-nav');
     assert.ok(nav, filename);
     assert.equal(win.document.querySelectorAll('.site-nav').length, 1);
+    assert.ok(nav.querySelector(`.site-nav-dropdown a[href="${splitterUrl}"]`), `${filename} splitter menu link`);
+    assert.ok(win.document.querySelector(`.site-footer a[href="${splitterUrl}"]`), `${filename} splitter footer link`);
     if (filename !== 'programming.html') assert.ok(nav.querySelector('[aria-current="page"]'), `${filename} active page`);
     const menu = nav.querySelector('.mobile-menu-btn');
     menu.click();
@@ -38,21 +42,28 @@ test('all site pages share a working sidebar and mobile disclosure, with active 
 test('home uses the approved headline and spotlight; search and categories work together', () => {
   const win = page('index.html');
   win.eval(fs.readFileSync('assets/js/home.js', 'utf8'));
-  const visible = () => [...win.document.querySelectorAll('.tool')].filter(item => !item.hidden);
-  assert.equal(visible().length, 9);
+  const cards = [...win.document.querySelectorAll('.tool')];
+  const schema = JSON.parse(win.document.querySelector('script[type="application/ld+json"]').textContent);
+  assert.deepEqual(cards.map(card => [card.href, card.querySelector('h3').textContent]),
+    schema.hasPart.map(tool => [tool.url, tool.name]));
+  const visible = () => cards.filter(item => !item.hidden);
+  assert.equal(visible().length, schema.hasPart.length);
   assert.equal(win.document.querySelectorAll('h1').length, 1);
   assert.match(win.document.querySelector('h1').textContent, /Useful tools/);
   assert.ok(win.document.querySelector('.spotlight'));
   win.document.querySelector('[data-filter="Documents"]').click();
-  assert.equal(visible().length, 2);
+  assert.deepEqual(visible(), cards.filter(card => card.dataset.category === 'Documents'));
+  assert.ok(visible().some(card => card.href === splitterUrl));
   const search = win.document.getElementById('tool-search');
+  search.value = 'splitter'; search.dispatchEvent(new win.Event('input'));
+  assert.deepEqual(visible().map(card => card.href), [splitterUrl]);
   search.value = 'gif'; search.dispatchEvent(new win.Event('input'));
   assert.equal(visible().length, 0);
   assert.equal(win.document.getElementById('empty').hidden, false);
   win.document.querySelector('[data-filter="All"]').click();
   assert.equal(visible().length, 1);
   search.value = ''; search.dispatchEvent(new win.Event('input'));
-  assert.equal(visible().length, 9);
+  assert.equal(visible().length, schema.hasPart.length);
   win.close();
 });
 test('both guide URLs preserve 114 sections, search, bilingual controls, and sidebar translations', () => {
@@ -70,6 +81,7 @@ test('both guide URLs preserve 114 sections, search, bilingual controls, and sid
     win.document.querySelector('[data-language-choice="it"]').click();
     assert.equal(win.document.documentElement.lang, 'it');
     assert.ok([...win.document.querySelectorAll('.site-nav [data-ui-language="it"]')].every(item => !item.hidden));
+    assert.equal(win.document.querySelector(`.site-nav a[href="${splitterUrl}"] [data-ui-language="it"]`).textContent, 'Dividi PDF');
     win.document.getElementById('expand-all').click();
     assert.ok(cards.every(card => card.open));
     win.document.getElementById('collapse-all').click();

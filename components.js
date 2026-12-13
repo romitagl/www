@@ -2,15 +2,18 @@
   const groups = [
     { label: 'Tools', section: 'digital-services', links: [
       ['All Web Tools', 'https://web-tools.romitagl.com/'],
-      ['PDF & Image Merger', 'https://web-tools.romitagl.com/pdf-merger/'],
-      ['PDF Compressor', 'https://web-tools.romitagl.com/pdf-compressor/'],
-      ['Animated GIF Maker', 'https://web-tools.romitagl.com/gif-maker/'],
-      ['Video Speed Controller', 'https://web-tools.romitagl.com/video-speed-controller/'],
-      ['QR Code Generator & Scanner', 'https://web-tools.romitagl.com/qr-code-tool/'],
-      ['Code Formatter', 'https://web-tools.romitagl.com/code-formatter/'],
-      ['Base64 Encoder/Decoder', 'https://web-tools.romitagl.com/base64-encoder-decoder/'],
-      ['CIDR Subnet Calculator', 'https://web-tools.romitagl.com/cidr-calculator/'],
-      ['Website Scraper · Beta', 'https://web-tools.romitagl.com/website-scraper/'],
+      // BEGIN GENERATED TOOL LINKS
+      ["PDF & Image Merger", "https://web-tools.romitagl.com/pdf-merger/"],
+      ["PDF Splitter", "https://web-tools.romitagl.com/pdf-splitter/"],
+      ["PDF Compressor", "https://web-tools.romitagl.com/pdf-compressor/"],
+      ["Animated GIF Maker", "https://web-tools.romitagl.com/gif-maker/"],
+      ["Video Speed Controller", "https://web-tools.romitagl.com/video-speed-controller/"],
+      ["QR Code Generator & Scanner", "https://web-tools.romitagl.com/qr-code-tool/"],
+      ["Code Formatter", "https://web-tools.romitagl.com/code-formatter/"],
+      ["Base64 Encoder/Decoder", "https://web-tools.romitagl.com/base64-encoder-decoder/"],
+      ["CIDR Subnet Calculator", "https://web-tools.romitagl.com/cidr-calculator/"],
+      ["Website Scraper · Beta", "https://web-tools.romitagl.com/website-scraper/"],
+      // END GENERATED TOOL LINKS
     ] },
     { label: 'Fitness', section: 'fitness', links: [
       ['Rider Fit', 'fitness.html'],
@@ -39,7 +42,7 @@
     const italian = {
       'Home': 'Home', 'Personal corner of the web': 'Il mio angolo del web', 'Software, useful ideas, and life in Italy.': 'Software, idee utili e vita in Italia.', 'Tools': 'Strumenti', 'Learn & play': 'Impara e gioca', 'Local': 'Esperienze',
       'Wiki & guides': 'Wiki e guide', 'About': 'Chi sono', 'All Web Tools': 'Tutti gli strumenti',
-      'PDF & Image Merger': 'Unisci PDF e immagini', 'PDF Compressor': 'Comprimi PDF',
+      'PDF & Image Merger': 'Unisci PDF e immagini', 'PDF Splitter': 'Dividi PDF', 'PDF Compressor': 'Comprimi PDF',
       'Animated GIF Maker': 'Crea GIF animate', 'Video Speed Controller': 'Velocità video',
       'QR Code Generator & Scanner': 'Genera e leggi codici QR', 'Code Formatter': 'Formatta codice',
       'Base64 Encoder/Decoder': 'Codifica e decodifica Base64', 'CIDR Subnet Calculator': 'Calcolatore CIDR',
@@ -51,13 +54,14 @@
       'Explore tools →': 'Esplora gli strumenti →', 'Explore learn & play →': 'Impara e gioca →',
       'Explore local →': 'Scopri le esperienze →', 'Explore wiki & guides →': 'Esplora wiki e guide →',
     };
-    const copy = text => !bilingual ? text :
-      `<span class="ui-copy" data-ui-language="en" lang="en"${uiLanguage !== 'en' ? ' hidden' : ''}>${text}</span><span class="ui-copy" data-ui-language="it" lang="it"${uiLanguage !== 'it' ? ' hidden' : ''}>${italian[text] || text}</span>`;
+    const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const copy = text => !bilingual ? escapeHtml(text) :
+      `<span class="ui-copy" data-ui-language="en" lang="en"${uiLanguage !== 'en' ? ' hidden' : ''}>${escapeHtml(text)}</span><span class="ui-copy" data-ui-language="it" lang="it"${uiLanguage !== 'it' ? ' hidden' : ''}>${escapeHtml(italian[text] || text)}</span>`;
 
     const activeHref = currentPage + location.hash;
     const link = ([label, href]) => {
       const active = !isHome && (href === activeHref || (!location.hash && href === currentPage));
-      return `<a href="${href}"${active ? ' class="active" aria-current="page"' : ''}>${copy(label)}</a>`;
+      return `<a href="${escapeHtml(href)}"${active ? ' class="active" aria-current="page"' : ''}>${copy(label)}</a>`;
     };
     const navigation = `
       <nav class="site-nav" aria-label="${bilingual && uiLanguage === 'it' ? 'Navigazione principale' : 'Main navigation'}" data-aria-label-en="Main navigation" data-aria-label-it="Navigazione principale">

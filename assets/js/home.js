@@ -10,7 +10,7 @@
     let count = 0;
     for (const card of cards) {
       const matches = (category === 'All' || card.dataset.category === category)
-        && card.textContent.toLocaleLowerCase().includes(query);
+        && `${card.textContent} ${card.dataset.search || ''}`.toLocaleLowerCase().includes(query);
       card.hidden = !matches;
       if (matches) count++;
     }
