@@ -26,6 +26,7 @@
     ] },
     { label: 'Local', section: 'local-services', links: [
       ['FIAT 500 Experience', 'fiat500L.html'],
+      ['Giallo ’68 · Vespa 50 L', 'vespa50L.html'],
     ] },
     { label: 'Wiki & guides', section: 'knowledge-base', links: [
       ['Knowledge Wiki', 'wiki.html'],
