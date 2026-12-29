@@ -1,101 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About romitagl.com - Free Web Tools & Resources</title>
-    <meta name="description" content="Learn more about romitagl.com and the privacy-focused web tools available for free. All tools run directly in your browser without server processing.">
-    <meta name="keywords" content="romitagl, web tools, privacy, client-side processing, browser-based tools">
-    <!-- Link to the external CSS files -->
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/about-page.css">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Gian Luigi Romita | romitagl.com</title>
+  <meta name="description" content="Meet Gian Luigi Romita in Alessandria, Italy. Explore his free browser tools and side projects, report a bug or suggest a feature.">
+  <meta property="og:title" content="About Gian Luigi Romita | romitagl.com">
+  <meta property="og:description" content="Free browser tools, workshop notes and a soft spot for vintage Italian wheels.">
+  <meta property="og:image" content="https://romitagl.com/assets/images/monferrato.webp">
+  <meta property="og:url" content="https://romitagl.com/about.html">
+  <link rel="canonical" href="https://romitagl.com/about.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#faf7ef">
   <link rel="stylesheet" href="css/studio.css">
-    <!-- Component Loader Script -->
-    <script src="components.js"></script>
-    <!-- Open Graph / Social Media Meta Tags -->
-    <meta property="og:title" content="About romitagl.com - Free Web Tools & Resources">
-    <meta property="og:description" content="Learn more about romitagl.com and the privacy-focused web tools available for free. All tools run directly in your browser without server processing.">
-    <meta property="og:image" content="https://romitagl.com/assets/images/og-image.png">
-    <meta property="og:url" content="https://romitagl.com/about.html">
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://romitagl.com/about.html" />
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/about-page.css">
+  <script src="components.js" defer></script>
 </head>
 <body class="studio-page about-page">
-    <a class="studio-skip" href="#main-content">Skip to content</a>
-    <div class="container">
-        <!-- Navigation will be loaded here -->
-        <div data-component="navigation"></div>
-        
-        <main id="main-content">
-        <!-- About Section -->
-        <section class="hero">
-            <div class="hero-content">
-                <h1>About romitagl.com</h1>
-                <p>Romitagl.com is my personal website and platform dedicated to providing free, privacy-focused web tools and resources. My mission is to support developers, businesses, and everyday users by offering utilities that simplify common tasks and enhance productivity - all without compromising privacy.</p>
-                <p>I believe in the power of open-source and community-driven projects, which is why I share my tools and projects openly on <a href="https://github.com/romitagl" target="_blank">GitHub</a>.</p>
-            </div>
-            <div class="hero-image">
-                <img src="assets/images/contact-studio.svg" alt="About illustration">
-            </div>
-        </section>
-        
-        <!-- Tools Philosophy Section -->
-        <section class="content-section">
-            <h2>How I build things</h2>
-            <div class="philosophy-grid">
-                <div class="philosophy-card">
-                    <div class="card-icon">
-                        <i class="fas fa-lock"></i>
-                    </div>
-                    <h3>Privacy First</h3>
-                    <p>File tools process your documents and media in your browser. The experimental Website Scraper makes network requests and may use third-party proxies; camera scanning asks for access when you choose it.</p>
-                </div>
-                <div class="philosophy-card">
-                    <div class="card-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3>Open Source</h3>
-                    <p>Our code is transparent and available for inspection on GitHub. You can verify exactly how your data is being processed or even contribute improvements.</p>
-                </div>
-                <div class="philosophy-card">
-                    <div class="card-icon">
-                        <i class="fas fa-gift"></i>
-                    </div>
-                    <h3>Free Forever</h3>
-                    <p>All tools are completely free to use without any hidden costs, premium features, or usage limitations. No account required, no strings attached.</p>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Contact Section -->
-        <section class="contact-section">
-            <h2>Contact Me</h2>
-            <p>For bug reports, feature requests, or any other inquiries, please use one of the following channels:</p>
-            
-            <div class="contact-options">
-                <div class="contact-option">
-                    <i class="fab fa-github"></i>
-                    <h3>GitHub Issues</h3>
-                    <p>The best way to report bugs or request features is through GitHub Issues.</p>
-                    <a href="https://github.com/romitagl/www/issues" class="contact-link" target="_blank">Open an Issue</a>
-                </div>
+  <a class="studio-skip" href="#main-content">Skip to content</a>
+  <div data-component="navigation"><a class="wrap brand" href="index.html">Gian Luigi <em>Romita</em></a></div>
+  <main id="main-content">
+    <section class="about-intro" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="about-copy">
+          <p class="label">Alessandria, Italy</p>
+          <h1 id="about-title">Ciao, I’m <em>Gian Luigi.</em></h1>
+          <p>I build free browser tools and share notes on the things I tinker with, from a few lines of code to a classic Fiat 500 L.</p>
+          <div class="about-links">
+            <a class="cta" href="#contact">Get in touch</a>
+            <a class="text-link" href="https://github.com/romitagl">Find me on GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+      <img src="assets/images/monferrato.webp" width="1610" height="977" fetchpriority="high"
+        alt="A vintage white Fiat winding through the vineyards of Monferrato in a travel poster illustration.">
+    </section>
 
-                <div class="contact-option">
-                    <i class="fas fa-heart"></i>
-                    <h3>Support</h3>
-                    <p>If you find these tools useful, consider supporting their development.</p>
-                    <a href="https://github.com/sponsors/romitagl" class="contact-link" target="_blank">Sponsor on GitHub</a>
-                </div>
-            </div>
-        </section>
+    <section class="wrap principles" aria-labelledby="principles-title">
+      <h2 id="principles-title">How I <em>build things.</em></h2>
+      <div class="principles-list">
+        <article>
+          <h3>Privacy first</h3>
+          <p>The file tools process documents and media in your browser. The experimental Website Scraper makes network requests and may use third-party proxies. QR scanning asks before using your camera.</p>
+          <a class="text-link" href="privacy.html">Read the privacy policy</a>
+        </article>
+        <article>
+          <h3>Open source</h3>
+          <p>I share the code on GitHub. You can see how a tool handles your files, try a change locally or contribute a fix.</p>
+          <a class="text-link" href="https://github.com/romitagl">Explore the code ↗</a>
+        </article>
+        <article>
+          <h3>Free to use</h3>
+          <p>Every tool is free, with no account, usage limits or paid features. Pick a tool, do what you came for and close the tab.</p>
+          <a class="text-link" href="index.html#digital-services">Browse the tools</a>
+        </article>
+      </div>
+    </section>
 
-        </main>
-        <!-- Footer will be loaded here -->
-        <div data-component="footer"></div>
-    </div>
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <h2 id="contact-title">Get in <em>touch.</em></h2>
+        <div>
+          <p>Found a bug or have an idea for a new feature? Open a GitHub issue and tell me which project you’re using.</p>
+          <a class="text-link" href="https://github.com/romitagl/www/issues">Open an issue ↗</a>
+        </div>
+        <div>
+          <p>If a tool has saved you time, you can support its development through GitHub Sponsors.</p>
+          <a class="text-link" href="https://github.com/sponsors/romitagl">Sponsor on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-component="footer"></div>
 </body>
 </html>

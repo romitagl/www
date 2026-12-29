@@ -56,6 +56,26 @@ test('topic navigation opens Cars and all section controls remain operable after
     assert.equal(win.document.getElementById('no-results-motors'), null);
     win.close();
 });
+test('searching a heading and filtering tags keeps matching list entries with their heading', () => {
+    const win = setup();
+    win.initTabs();
+    const target = win.document.getElementById('motors-content');
+    win.processMarkdownContent('## Cars\n#### SAE Engine Oil Classifications\n\n- winter #cold\n- summer #warm', 'motors', target);
+    const search = win.document.getElementById('wiki-search');
+    search.value = 'SAE';
+    search.dispatchEvent(new win.Event('input'));
+    win.document.querySelector('button[data-tag="cold"]').click();
+    win.document.querySelector('.studio-skip').click();
+    assert.equal(win.location.hash, '#motors');
+    assert.equal(win.document.activeElement.id, 'main-content');
+    assert.equal(target.querySelector('h4').hidden, false);
+    assert.deepEqual([...target.querySelectorAll('li:not([hidden])')].map(li => li.textContent), ['winter #cold']);
+    win.document.getElementById('clear-wiki').click();
+    assert.equal(search.value, '');
+    assert.equal(target.querySelectorAll('li:not([hidden])').length, 2);
+    assert.equal(win.document.activeElement, search);
+    win.close();
+});
 test('removes executable Wiki HTML and unsafe URLs while retaining calendar embeds', () => {
     const win = setup();
     const rendered = win.formatContentWithImagesAndTags('<script>alert(1)</script>\n\n<img src="x" onerror="alert(1)">\n\n[bad](javascript:alert%281%29)\n\n[Calendar](https://calendar.google.com/calendar/embed?src=test)');
@@ -64,6 +84,6 @@ test('removes executable Wiki HTML and unsafe URLs while retaining calendar embe
     win.close();
 });
 test('expanded sections have no fixed height cap', () => {
-    const css = fs.readFileSync('css/site-content.css', 'utf8');
+    const css = fs.readFileSync('css/wiki-styles.css', 'utf8');
     assert.match(css, /\.section-content\.expanded\s*\{\s*max-height: none; overflow: visible;/);
 });

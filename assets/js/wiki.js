@@ -31,6 +31,12 @@
 
         // Shared tab activation handles direct links, keyboard input and browser history.
         function initTabs() {
+            // The fragment identifies the selected collection. Skipping navigation
+            // must leave it intact, including the current search and filters.
+            document.querySelector('.studio-skip').addEventListener('click', event => {
+                event.preventDefault();
+                document.getElementById('main-content').focus();
+            });
             const tabs = [...document.querySelectorAll('.tab-item')];
             for (const [index, tab] of tabs.entries()) {
                 tab.addEventListener('click', () => {
@@ -67,6 +73,14 @@
             document.querySelectorAll('.tab-content').forEach(panel => {
                 panel.classList.toggle('active', panel.id === tabId);
             });
+            const search = document.getElementById('wiki-search');
+            if (window.wikiData.currentTab !== tabId) search.value = '';
+            const label = 'Search ' + document.getElementById('tab-' + tabId).textContent;
+            search.placeholder = label;
+            search.setAttribute('aria-label', label);
+            document.querySelector('.wiki-result').hidden = true;
+            document.getElementById('tag-filter-header').hidden = true;
+            setTagPanelOpen(false);
             window.wikiData.currentTab = tabId;
             window.wikiData.tags = new Set();
             window.wikiData.categories = new Set();
@@ -77,13 +91,18 @@
         function loadWikiContent(contentType) {
             const contentElement = document.getElementById(`${contentType}-content`);
             const updatedElement = document.getElementById(`${contentType}-updated`);
-            const refreshButton = document.getElementById(`refresh-${contentType}`);
+            contentElement.classList.add('content-loading');
+            contentElement.textContent = 'Loading ' + contentType + '…';
+            updatedElement.replaceChildren();
 
-            contentElement.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Loading ${contentType}...`;
-
-            // Show the refresh button
-            if (refreshButton) {
-                refreshButton.style.display = 'inline-flex';
+            function showStatus(timestamp, offline = false) {
+                const refresh = document.createElement('button');
+                refresh.id = 'refresh-' + contentType;
+                refresh.className = 'refresh-button';
+                refresh.textContent = offline ? 'Retry' : 'Refresh';
+                refresh.addEventListener('click', () => fetchMarkdown(contentType));
+                const date = timestamp ? 'Updated ' + formatDate(timestamp) : '';
+                updatedElement.replaceChildren(date + (offline && date ? ' · Offline' : ''), refresh);
             }
 
             // Storage key names
@@ -115,16 +134,7 @@
                     // Process the cached markdown content
                     processMarkdownContent(cachedContent, contentType, contentElement);
 
-                    // Update timestamp display
-                    updatedElement.innerHTML = 'Last updated: ' + formatDate(cachedTimestamp) +
-                        ` <button id="refresh-${contentType}" class="refresh-button">
-                        <i class="fas fa-sync-alt"></i> Refresh
-                    </button>`;
-
-                    // Add event listener to refresh button
-                    document.getElementById(`refresh-${contentType}`).addEventListener('click', function () {
-                        fetchMarkdown(contentType);
-                    });
+                    showStatus(cachedTimestamp);
                 } catch (error) {
                     console.error(`Error parsing cached content: ${error}`);
                     // Fetch fresh content on error
@@ -159,16 +169,7 @@
                                 localStorage.setItem(storageKeyTimestamp, now);
                             } catch { /* Storage is optional. */ }
 
-                            // Update timestamp
-                            updatedElement.innerHTML = 'Last updated: ' + formatDate(now) +
-                                ` <button id="refresh-${contentType}" class="refresh-button">
-                                <i class="fas fa-sync-alt"></i> Refresh
-                            </button>`;
-
-                            // Add event listener to refresh button
-                            document.getElementById(`refresh-${contentType}`).addEventListener('click', function () {
-                                fetchMarkdown(contentType);
-                            });
+                            showStatus(now);
                         } catch (error) {
                             console.error(`Error processing markdown: ${error}`);
                             contentElement.innerHTML = `<p>Error parsing content. Please try again later.</p>`;
@@ -180,18 +181,10 @@
                         // Try to use cached content as fallback
                         if (cachedContent) {
                             processMarkdownContent(cachedContent, contentType, contentElement);
-                            updatedElement.innerHTML = 'Last updated: ' + formatDate(cachedTimestamp) +
-                                ' <span style="color: #e74c3c;">(Offline mode)</span>' +
-                                ` <button id="refresh-${contentType}" class="refresh-button">
-                                <i class="fas fa-sync-alt"></i> Retry
-                            </button>`;
-
-                            // Add event listener to refresh button
-                            document.getElementById(`refresh-${contentType}`).addEventListener('click', function () {
-                                fetchMarkdown(contentType);
-                            });
+                            showStatus(cachedTimestamp, true);
                         } else {
-                            contentElement.innerHTML = `<p>Failed to load content. Please check your connection.</p>`;
+                            contentElement.textContent = 'Could not load this collection. Check your connection and try again.';
+                            showStatus(null, true);
                         }
                     });
             }
@@ -208,66 +201,42 @@
             window.wikiData.tags = new Set();
             window.wikiData.categories = new Set();
 
-            // Create HTML for sections
-            let contentHtml = '';
-
-            sections.forEach((section, index) => {
-                // Add section title to categories
-                if (section.title) {
-                    window.wikiData.categories.add(section.title);
-                }
-
-                // Format content with proper HTML and image handling
-                const formattedContent = formatContentWithImagesAndTags(section.content);
-
-                // Create collapsible section
-                const isFirstSection = index === 0;
-                contentHtml += `
-            <div class="content-section">
-                <div class="section-header" data-section="${index}">
-                    <h3>
-                        <span class="category-icon">${escapeWikiText(section.title ? section.title.charAt(0) : 'X')}</span>
-                        ${escapeWikiText(section.title || 'Uncategorized')}
-                    </h3>
-                    <button class="toggle-section" aria-expanded="${isFirstSection}" aria-controls="section-${contentType}-${index}" aria-label="Toggle ${escapeWikiText(section.title)}"><i class="fas fa-chevron-${isFirstSection ? 'up' : 'down'}"></i></button>
-                </div>
-                <div class="section-content ${isFirstSection ? 'expanded' : ''}" id="section-${contentType}-${index}">
-                    <div class="content-block">
-                        ${formattedContent}
-                    </div>
-                </div>
-            </div>`;
+            const articles = sections.map((section, index) => {
+                if (section.title) window.wikiData.categories.add(section.title);
+                const first = index === 0;
+                const id = `section-${contentType}-${index}`;
+                return `
+                    <section class="content-section">
+                        <h2 class="section-header" data-section="${index}">
+                            <button type="button" class="toggle-section" aria-expanded="${first}" aria-controls="${id}">${escapeWikiText(section.title || 'Uncategorized')}</button>
+                        </h2>
+                        <div class="section-content ${first ? 'expanded' : ''}" id="${id}">
+                            <div class="content-block">${formatContentWithImagesAndTags(section.content)}</div>
+                        </div>
+                    </section>`;
             });
 
-            // Update content element
             contentElement.classList.remove('content-loading');
-            const topics = sections.flatMap((section, index) => {
-                const headings = marked.lexer(section.content).filter(token => token.type === 'heading');
-                return [{label: section.title, index}, ...headings.map(token => ({label: token.text, index}))];
-            });
-            contentHtml = `<nav class="wiki-topics" aria-label="Topics in ${contentType}"><strong>In this collection</strong><div>${topics.map(topic => `<button type="button" data-topic-section="${topic.index}">${escapeWikiText(topic.label)}</button>`).join('')}</div><button type="button" data-expand-all>Expand all</button><button type="button" data-collapse-all>Collapse all</button></nav>` + contentHtml;
-            contentElement.innerHTML = contentHtml || `<p>No ${contentType} content available.</p>`;
-
-            // Initialize section toggles after content is loaded
-            initSectionToggles(contentElement);
-            contentElement.querySelectorAll('[data-topic-section]').forEach(button => button.addEventListener('click', () => {
-                const panel = document.getElementById(`section-${contentType}-${button.dataset.topicSection}`);
-                setSectionExpanded(panel, true);
-                const heading = [...panel.querySelectorAll('h1,h2,h3,h4,h5,h6')].find(item => item.textContent === button.textContent);
-                (heading || panel.parentElement).scrollIntoView({block: 'start'});
-            }));
-            for (const [selector, expanded] of [['[data-expand-all]', true], ['[data-collapse-all]', false]]) {
-                contentElement.querySelector(selector).addEventListener('click', () => contentElement.querySelectorAll('.section-content').forEach(panel => setSectionExpanded(panel, expanded)));
+            if (!articles.length) {
+                contentElement.textContent = 'No entries in this collection.';
+                return;
             }
+            contentElement.innerHTML = `
+                <nav class="wiki-topics" aria-label="Topics in ${contentType}">
+                    <strong>In this collection</strong>
+                    <button class="index-toggle" type="button" aria-expanded="false" aria-controls="topics-${contentType}">Topics</button>
+                    <div class="topic-list" id="topics-${contentType}"></div>
+                    <div class="index-actions">
+                        <button type="button" data-expand-all>Expand all</button>
+                        <button type="button" data-collapse-all>Collapse all</button>
+                    </div>
+                </nav>
+                <div class="articles">${articles.join('')}</div>`;
 
-            // Count tag occurrences and update tag filter
+            initSectionToggles(contentElement);
             countTagOccurrences();
             renderTagFilter();
-
-            // Apply any existing filters for this tab
-            if (window.wikiData.activeFilters[contentType].size > 0) {
-                applyTagFilters();
-            }
+            applyTagFilters();
         }
 
         // Split only real level-two Markdown headings, preserving the introduction.
@@ -346,324 +315,198 @@
             return template.innerHTML;
         }
 
-        // Initialize section toggle functionality
+        // Build the topic index from rendered headings so labels, links and repeated titles agree.
         function initSectionToggles(root) {
-            root.querySelectorAll('.section-header').forEach(header => {
-                header.addEventListener('click', function (e) {
-                    // Skip if toggle button was clicked directly (it has its own handler)
-                    if (e.target.closest('.toggle-section')) {
-                        return;
-                    }
-
-                    toggleSection(this);
-                });
-
-                // Add toggle button handler
-                const toggleButton = header.querySelector('.toggle-section');
-                if (toggleButton) {
-                    toggleButton.addEventListener('click', function (e) {
-                        e.stopPropagation(); // Prevent triggering parent click event
-                        toggleSection(header);
-                    });
+            const index = root.querySelector('.topic-list');
+            const disclosure = root.querySelector('.index-toggle');
+            disclosure.addEventListener('click', () => {
+                disclosure.setAttribute('aria-expanded', disclosure.getAttribute('aria-expanded') !== 'true');
+            });
+            root.querySelector('.wiki-topics').addEventListener('keydown', event => {
+                if (event.key === 'Escape' && disclosure.getAttribute('aria-expanded') === 'true') {
+                    disclosure.setAttribute('aria-expanded', 'false');
+                    disclosure.focus();
                 }
             });
-
-            // Add click handlers to content tags
-            root.querySelectorAll('.content-tag').forEach(tag => {
-                tag.addEventListener('click', function (event) {
-                    event.preventDefault();
-                    const tagName = this.getAttribute('data-tag');
-                    toggleTagFilter(tagName);
+            root.querySelectorAll('.content-section').forEach((section, position) => {
+                const toggle = section.querySelector('.toggle-section');
+                const panel = section.querySelector('.section-content');
+                toggle.addEventListener('click', () => setSectionExpanded(panel, !panel.classList.contains('expanded')));
+                const headings = panel.querySelectorAll('.content-block > :is(h1,h2,h3,h4,h5,h6)');
+                [toggle, ...headings].forEach((heading, level) => {
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.dataset.topicSection = position;
+                    if (level) {
+                        heading.tabIndex = -1;
+                        item.dataset.depth = heading.tagName;
+                    }
+                    item.textContent = heading.textContent;
+                    item.addEventListener('click', () => {
+                        setSectionExpanded(panel, true);
+                        disclosure.setAttribute('aria-expanded', 'false');
+                        heading.focus({preventScroll: true});
+                        heading.scrollIntoView({block: 'start'});
+                    });
+                    index.append(item);
                 });
             });
-        }
-
-        // Toggle section expanded/collapsed state
-        function toggleSection(header) {
-            const sectionId = header.getAttribute('data-section');
-            const tabId = window.wikiData.currentTab;
-            const contentDiv = document.getElementById(`section-${tabId}-${sectionId}`);
-            if (contentDiv) setSectionExpanded(contentDiv, !contentDiv.classList.contains('expanded'));
+            for (const [selector, expanded] of [['[data-expand-all]', true], ['[data-collapse-all]', false]]) {
+                root.querySelector(selector).addEventListener('click', () => {
+                    root.querySelectorAll('.section-content').forEach(panel => setSectionExpanded(panel, expanded));
+                });
+            }
+            root.querySelectorAll('.content-tag').forEach(link => {
+                link.addEventListener('click', event => {
+                    event.preventDefault();
+                    toggleTagFilter(link.dataset.tag);
+                });
+            });
         }
 
         function setSectionExpanded(panel, expanded) {
             panel.classList.toggle('expanded', expanded);
-            const button = panel.previousElementSibling.querySelector('.toggle-section');
-            button.setAttribute('aria-expanded', String(expanded));
-            button.querySelector('i').className = `fas fa-chevron-${expanded ? 'up' : 'down'}`;
+            panel.previousElementSibling.querySelector('.toggle-section').setAttribute('aria-expanded', expanded);
         }
 
-        // -- Tag Filter Functionality -- //
-
-        // Function to initialize the tag filter
         function initTagFilter() {
-            // Make sure tag container exists
-            const containerExists = document.getElementById('tag-filter-container');
-            if (!containerExists) {
-                // Insert tag filter container after the tab navigation but before the tab content
-                const tabsContainer = document.querySelector('.tabs-container');
-                const tabContent = document.querySelector('.tab-content');
-
-                if (tabsContainer && tabContent) {
-                    const filterContainer = document.createElement('div');
-                    filterContainer.innerHTML = `
-<div class="tag-filter-container" id="tag-filter-container" style="display:none;">
-<div class="tag-filter-header" id="tag-filter-header">
-    <h4>Filter by Tags <span class="tag-filter-collapse">(<span id="filter-tag-count">0</span> tags)</span></h4>
-    <div class="tag-filter-actions">
-        <button class="tag-filter-action" id="clear-tag-filters">Clear Filters</button>
-        <i class="fas fa-chevron-down" id="filter-toggle-icon" style="color: var(--primary-color);"></i>
-    </div>
-</div>
-<div class="tag-filter-content">
-    <div class="tag-list" id="tag-list">
-        <!-- Tags will be dynamically inserted here -->
-    </div>
-    <div class="filter-info" id="filter-info"></div>
-</div>
-</div>`;
-
-                    // Insert before the first tab content
-                    tabContent.parentNode.insertBefore(filterContainer.firstElementChild, tabContent);
-
-                    // Add event listener for the clear filters button
-                    document.getElementById('clear-tag-filters').addEventListener('click', function (e) {
-                        e.stopPropagation(); // Prevent toggling the container
-                        clearTagFilters();
-                    });
-
-                    // Add event listener for toggling the filter container
-                    document.getElementById('tag-filter-header').addEventListener('click', toggleTagFilterContainer);
-                }
-            }
-        }
-
-        // Toggle the tag filter container visibility
-        function toggleTagFilterContainer() {
-            const container = document.getElementById('tag-filter-container');
-            const toggleIcon = document.getElementById('filter-toggle-icon');
-
-            if (container) {
-                container.classList.toggle('expanded');
-
-                // Update the icon
-                if (container.classList.contains('expanded')) {
-                    toggleIcon.className = 'fas fa-chevron-up';
-                } else {
-                    toggleIcon.className = 'fas fa-chevron-down';
-                }
-            }
-        }
-
-        // Function to clear all active tag filters
-        function clearTagFilters() {
-            const currentTab = window.wikiData.currentTab;
-            window.wikiData.activeFilters[currentTab].clear();
-            renderTagFilter();
-            applyTagFilters();
-        }
-
-        // Function to build and display tag filter
-        function renderTagFilter() {
-            const currentTab = window.wikiData.currentTab;
-            const tagList = document.getElementById('tag-list');
-            const filterContainer = document.getElementById('tag-filter-container');
-            const filterInfo = document.getElementById('filter-info');
-            const tagCountElement = document.getElementById('filter-tag-count');
-            const tagFilterCollapse = document.querySelector('.tag-filter-collapse');
-
-            // No tags to show
-            if (!window.wikiData.tags || window.wikiData.tags.size === 0) {
-                filterContainer.style.display = 'none';
-                return;
-            }
-
-            // Show the filter container
-            filterContainer.style.display = 'block';
-
-            // Clear existing tags
-            tagList.innerHTML = '';
-
-            // Get the active filters for the current tab
-            const activeFilters = window.wikiData.activeFilters[currentTab];
-
-            // Sort tags alphabetically
-            const sortedTags = Array.from(window.wikiData.tags).sort();
-
-            // Count valid tags (those with occurrences)
-            let validTagCount = 0;
-
-            // Create tag pills
-            sortedTags.forEach(tag => {
-                // Get tag count
-                const count = window.wikiData.tagCounts[currentTab][tag] || 0;
-                if (count === 0) return; // Skip tags with no occurrences
-
-                validTagCount++;
-
-                const tagPill = document.createElement('div');
-                tagPill.className = 'tag-pill';
-                if (activeFilters.has(tag)) {
-                    tagPill.classList.add('active');
-                }
-
-                tagPill.innerHTML = `#${tag} <span class="tag-count">${count}</span>`;
-                tagPill.setAttribute('data-tag', tag);
-
-                // Add click event for filtering
-                tagPill.addEventListener('click', (e) => {
-                    e.stopPropagation(); // Prevent event bubbling up to container toggle
-                    toggleTagFilter(tag);
-                });
-
-                tagList.appendChild(tagPill);
-            });
-
-            // Update tag count
-            if (tagCountElement) {
-                tagCountElement.textContent = validTagCount;
-
-                // Show the tag count and collapse indicator
-                if (validTagCount > 0) {
-                    tagFilterCollapse.style.display = 'inline';
-                } else {
-                    tagFilterCollapse.style.display = 'none';
-                }
-            }
-
-            // Update filter info text
-            if (activeFilters.size > 0) {
-                filterInfo.textContent = `Showing content with tags: ${Array.from(activeFilters).map(t => '#' + t).join(', ')}`;
-
-                // Auto-expand the container when filters are active
-                const filterContainer = document.getElementById('tag-filter-container');
-                if (filterContainer && !filterContainer.classList.contains('expanded')) {
-                    toggleTagFilterContainer();
-                }
-            } else {
-                filterInfo.textContent = 'Click on tags to filter content';
-            }
-        }
-
-        // Toggle a tag in the filter
-        function toggleTagFilter(tag) {
-            const currentTab = window.wikiData.currentTab;
-            const activeFilters = window.wikiData.activeFilters[currentTab];
-
-            if (activeFilters.has(tag)) {
-                activeFilters.delete(tag);
-            } else {
-                activeFilters.add(tag);
-            }
-
-            renderTagFilter();
-            applyTagFilters();
-        }
-
-        // Apply the active filters to the content
-        function applyTagFilters() {
-            const currentTab = window.wikiData.currentTab;
-            const activeFilters = window.wikiData.activeFilters[currentTab];
-            const contentSections = document.querySelectorAll(`#${currentTab} .content-section`);
-
-            // If no active filters, show all sections
-            if (activeFilters.size === 0) {
-                document.getElementById(`no-results-${currentTab}`)?.remove();
-                contentSections.forEach(section => {
-                    section.classList.remove('filtered-out');
-
-                    // Remove any highlight styling
-                    const highlightedTags = section.querySelectorAll('.highlighted-tag');
-                    highlightedTags.forEach(el => {
-                        // Replace with the original tag content
-                        el.outerHTML = el.innerHTML;
-                    });
-                });
-                return;
-            }
-
-            // Check each section for matches
-            let matchFound = false;
-
-            contentSections.forEach(section => {
-                const sectionContent = section.querySelector('.section-content');
-                const contentText = sectionContent.textContent.toLowerCase();
-                let keepSection = false;
-
-                // Check if section contains any active tags
-                for (let tag of activeFilters) {
-                    if (contentText.includes('#' + tag.toLowerCase())) {
-                        keepSection = true;
-                        break; // One match is enough to keep the section
-                    }
-                }
-
-                // Set visibility based on filter match
-                if (keepSection) {
-                    section.classList.remove('filtered-out');
-                    matchFound = true;
-                    setSectionExpanded(sectionContent, true);
-
-                    // Highlight the matching tags
-                    highlightMatchingTags(sectionContent, activeFilters);
-                } else {
-                    section.classList.add('filtered-out');
+            const tags = document.getElementById('tag-filter-header');
+            const search = document.getElementById('wiki-search');
+            tags.addEventListener('click', () => setTagPanelOpen(tags.getAttribute('aria-expanded') !== 'true'));
+            document.getElementById('tag-filter-container').addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    setTagPanelOpen(false);
+                    tags.focus();
                 }
             });
-
-            // Show "no results" message if needed
-            const noResultsEl = document.getElementById(`no-results-${currentTab}`);
-
-            if (!matchFound) {
-                if (!noResultsEl) {
-                    const contentElement = document.getElementById(`${currentTab}-content`);
-                    const noResults = document.createElement('div');
-                    noResults.id = `no-results-${currentTab}`;
-                    noResults.className = 'no-results';
-                    noResults.textContent = 'No content matches the selected tags. Try selecting different tags or clearing filters.';
-                    contentElement.appendChild(noResults);
-                } else {
-                    noResultsEl.style.display = 'block';
-                }
-            } else if (noResultsEl) {
-                noResultsEl.style.display = 'none';
-            }
+            document.getElementById('clear-tag-filters').addEventListener('click', clearTagFilters);
+            document.getElementById('clear-wiki').addEventListener('click', () => {
+                search.value = '';
+                clearTagFilters();
+                search.focus();
+            });
+            search.addEventListener('input', applyTagFilters);
         }
 
-        // Highlight matching tags in the content
-        function highlightMatchingTags(container, activeFilters) {
-            // First, remove any existing highlights
-            container.querySelectorAll('.content-tag').forEach(link => {
-                // Remove highlight class from all tag links
-                link.classList.remove('tag-highlighted');
-            });
-
-            // Find and highlight tags in the content
-            const tagLinks = container.querySelectorAll('a.content-tag');
-            tagLinks.forEach(link => {
-                const tagName = link.getAttribute('data-tag');
-                if (activeFilters.has(tagName)) {
-                    // Add a class to the link itself
-                    link.classList.add('tag-highlighted');
-                }
-            });
+        function setTagPanelOpen(open) {
+            document.getElementById('tag-filter-header').setAttribute('aria-expanded', open);
+            document.getElementById('tag-filter-container').hidden = !open;
         }
 
-        // Count occurrences of each tag in the content
         function countTagOccurrences() {
-            const currentTab = window.wikiData.currentTab;
-            const tagCounts = {};
-
-            // Find all tag links in the current tab content
-            const tagLinks = document.querySelectorAll(`#${currentTab} a.content-tag`);
-
-            tagLinks.forEach(link => {
-                const tag = link.getAttribute('data-tag');
-                if (tag) {
-                    tagCounts[tag] = (tagCounts[tag] || 0) + 1;
-                }
+            const data = window.wikiData;
+            const counts = Object.create(null);
+            document.querySelectorAll('#' + data.currentTab + ' a.content-tag').forEach(link => {
+                const tag = link.dataset.tag;
+                counts[tag] = (counts[tag] || 0) + 1;
             });
+            data.tagCounts[data.currentTab] = counts;
+        }
 
-            // Store the counts
-            window.wikiData.tagCounts[currentTab] = tagCounts;
+        function renderTagFilter() {
+            const data = window.wikiData;
+            const counts = data.tagCounts[data.currentTab];
+            const list = document.getElementById('tag-list');
+            list.replaceChildren();
+            document.getElementById('tag-filter-header').hidden = !data.tags.size;
+            if (!data.tags.size) setTagPanelOpen(false);
+            for (const tag of [...data.tags].sort()) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'tag-pill';
+                button.dataset.tag = tag;
+                button.textContent = '#' + tag + ' (' + counts[tag] + ')';
+                button.addEventListener('click', () => toggleTagFilter(tag));
+                list.append(button);
+            }
+        }
+
+        function toggleTagFilter(tag) {
+            const data = window.wikiData;
+            const active = data.activeFilters[data.currentTab];
+            if (active.has(tag)) active.delete(tag);
+            else active.add(tag);
+            applyTagFilters();
+        }
+
+        function clearTagFilters() {
+            const data = window.wikiData;
+            data.activeFilters[data.currentTab].clear();
+            applyTagFilters();
+        }
+
+        // Preserve the Markdown tree. Quotes and resource list items can be searched individually.
+        // Matching a heading includes its whole subsection, including images and tables.
+        function filterArticle(section, query, tags) {
+            const matches = el => el.textContent.toLowerCase().includes(query);
+            const titleMatches = matches(section.querySelector('.toggle-section'));
+            const hierarchy = [];
+            let visible = false;
+            for (const block of section.querySelector('.content-block').children) {
+                if (/^H[1-6]$/.test(block.tagName)) {
+                    while (hierarchy.length && hierarchy.at(-1).tagName >= block.tagName) hierarchy.pop();
+                    hierarchy.push(block);
+                }
+                const contextMatches = titleMatches || hierarchy.some(matches);
+                const entries = block.matches('ul,ol') ? [...block.children] : [block];
+                let keep = false;
+                for (const entry of entries) {
+                    const tagged = !tags.size || [...entry.querySelectorAll('.content-tag')].some(a => tags.has(a.dataset.tag));
+                    entry.hidden = !tagged || !(contextMatches || matches(entry));
+                    if (!entry.hidden) keep = true;
+                }
+                block.hidden = !keep;
+                if (keep) {
+                    visible = true;
+                    for (const heading of hierarchy) heading.hidden = false;
+                }
+            }
+            return visible;
+        }
+
+        function applyTagFilters() {
+            const data = window.wikiData;
+            const current = data.currentTab;
+            const root = document.getElementById(current + '-content');
+            const sections = root.querySelectorAll('.content-section');
+            if (!sections.length) return;
+            const tags = data.activeFilters[current];
+            const query = document.getElementById('wiki-search').value.trim().toLowerCase();
+            const filtering = Boolean(tags.size || query);
+            document.getElementById('filter-tag-count').textContent = tags.size ? '(' + tags.size + ')' : '';
+            document.querySelectorAll('.tag-pill').forEach(button => button.setAttribute('aria-pressed', tags.has(button.dataset.tag)));
+            root.querySelectorAll('.content-tag').forEach(tag => tag.classList.toggle('tag-highlighted', tags.has(tag.dataset.tag)));
+
+            let count = 0;
+            sections.forEach((section, position) => {
+                const panel = section.querySelector('.section-content');
+                if (filtering) {
+                    if (!('expanded' in panel.dataset)) panel.dataset.expanded = panel.classList.contains('expanded');
+                    section.hidden = !filterArticle(section, query, tags);
+                    if (!section.hidden) setSectionExpanded(panel, true);
+                } else if ('expanded' in panel.dataset) {
+                    section.hidden = false;
+                    panel.querySelectorAll('[hidden]').forEach(node => node.hidden = false);
+                    setSectionExpanded(panel, panel.dataset.expanded === 'true');
+                    delete panel.dataset.expanded;
+                }
+                if (!section.hidden) count++;
+                const headings = panel.querySelectorAll('.content-block > :is(h1,h2,h3,h4,h5,h6)');
+                root.querySelectorAll(`[data-topic-section="${position}"]`).forEach((item, index) => {
+                    item.hidden = section.hidden || (index > 0 && headings[index - 1].hidden);
+                });
+            });
+            root.querySelector('.wiki-topics').hidden = count === 0;
+            document.querySelector('.wiki-result').hidden = !filtering;
+            const chosen = Array.from(tags, tag => '#' + tag).join(', ');
+            document.getElementById('filter-info').textContent =
+                count + ' of ' + sections.length + ' sections' + (chosen ? ' · ' + chosen : '');
+            document.getElementById('no-results-' + current)?.remove();
+            if (!count) {
+                const empty = document.createElement('p');
+                empty.id = 'no-results-' + current;
+                empty.className = 'no-results';
+                empty.textContent = 'No matching entries. Try a different search or clear the filters.';
+                root.querySelector('.articles').append(empty);
+            }
         }

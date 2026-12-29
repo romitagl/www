@@ -3,6 +3,7 @@
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#faf7ef" name="theme-color"/>
   <title data-title-en="Fiat 500 L Owner Guide | romitagl.com" data-title-it="Fiat 500 L: guida per il proprietario | romitagl.com">
    Fiat 500 L Owner Guide | romitagl.com
   </title>
@@ -12,8 +13,8 @@
   <meta content="https://romitagl.com/fiat500l-wiki.html" property="og:url"/>
   <link href="https://romitagl.com/fiat500l-wiki.html" rel="canonical"/>
   <link href="assets/images/wiki.svg" rel="icon" type="image/svg+xml"/>
+  <link href="css/studio.css" rel="stylesheet"/>
   <link href="css/fiat500l-guide.css" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/studio.css">
   <script defer="" src="components.js"></script>
   <script defer="" src="assets/js/fiat500l-guide.js">
   </script>
@@ -25,7 +26,7 @@
   <meta content="Historic Fiat 500 L illustration" data-content-en="Historic Fiat 500 L illustration" data-content-it="Illustrazione della Fiat 500 L storica" property="og:image:alt"/>
  </head>
  <body class="studio-page guide-page">
-  <a class="skip-link" href="#guide">
+  <a class="studio-skip" href="#guide">
    <span class="ui-copy" data-ui-language="en" lang="en">
     Skip to owner guide
    </span>
@@ -34,9 +35,9 @@
    </span>
   </a>
   <div class="studio-shell" data-component="navigation">
-  <header class="site-header">
+  <header class="guide-fallback wrap">
    <a class="brand" href="index.html">
-    romitagl.com
+    Gian Luigi <em>Romita</em>
    </a>
    <nav aria-label="Site" data-aria-label-en="Site" data-aria-label-it="Navigazione del sito">
     <a href="wiki.html#motors">
@@ -66,36 +67,10 @@
    </nav>
   </header>
   </div>
-  <div class="language-bar">
-   <nav aria-label="Page language" data-aria-label-en="Page language" data-aria-label-it="Lingua della pagina">
-    <span class="ui-copy language-prompt" data-ui-language="en" lang="en">
-     Choose your language
-    </span>
-    <span class="ui-copy language-prompt" data-ui-language="it" lang="it">
-     Scegli la lingua
-    </span>
-    <a aria-current="true" data-language-choice="en" href="fiat500l-wiki.html" hreflang="en" lang="en">
-     English
-    </a>
-    <a data-language-choice="it" href="fiat500l-wiki-it.html" hreflang="it" lang="it">
-     Italiano
-    </a>
-    <button aria-pressed="false" data-language-choice="both" hidden="" type="button">
-     <span class="ui-copy" data-ui-language="en" lang="en">
-      Both languages
-     </span>
-     <span class="ui-copy" data-ui-language="it" lang="it">
-      Entrambe le lingue
-     </span>
-    </button>
-   </nav>
-   <p aria-live="polite" id="language-status" role="status">
-   </p>
-  </div>
   <main id="main">
-   <section aria-labelledby="page-title" class="hero">
-    <div class="hero-copy">
-     <p class="eyebrow">
+   <section aria-labelledby="page-title" class="guide-hero">
+    <div class="language-bar wrap">
+     <p class="label">
       <span class="ui-copy" data-ui-language="en" lang="en">
        CLASSIC FIAT / PRACTICAL OWNERSHIP
       </span>
@@ -103,93 +78,119 @@
        FIAT STORICA / CONSIGLI PRATICI
       </span>
      </p>
-     <p class="hero-slogan">
-      <span class="ui-copy" data-ui-language="en" lang="en">
-       Small car.
-       <br/>
-       Lasting care.
+     <nav aria-label="Page language" data-aria-label-en="Page language" data-aria-label-it="Lingua della pagina">
+      <span class="ui-copy language-prompt" data-ui-language="en" lang="en">
+       Choose your language
       </span>
-      <span class="ui-copy" data-ui-language="it" lang="it">
-       Piccola auto.
-       <br/>
-       Grandi attenzioni.
+      <span class="ui-copy language-prompt" data-ui-language="it" lang="it">
+       Scegli la lingua
       </span>
-     </p>
-     <h1 class="hero-subtitle" id="page-title">
-      <span class="ui-copy" data-ui-language="en" lang="en">
-       The Fiat 500 L owner guide
-      </span>
-      <span class="ui-copy" data-ui-language="it" lang="it">
-       La guida per il proprietario della Fiat 500 L
-      </span>
-     </h1>
-     <p>
-      <span class="ui-copy" data-ui-language="en" lang="en">
-       Know your car, find the fault, and tackle the next job with a clear plan. Everyday checks and deeper workshop guidance, all in one place.
-      </span>
-      <span class="ui-copy" data-ui-language="it" lang="it">
-       Conosci la tua auto, trova il guasto e affronta il prossimo lavoro con un piano chiaro. Controlli quotidiani e indicazioni di officina, tutti nello stesso posto.
-      </span>
-     </p>
-     <p class="model-note">
-      <span class="ui-copy" data-ui-language="en" lang="en">
-       For the historic rear-engined 500 L. Match every setting and replacement part to the engine and equipment actually fitted to your car.
-      </span>
-      <span class="ui-copy" data-ui-language="it" lang="it">
-       Per la 500 L storica con motore posteriore. Verifica ogni regolazione e ogni ricambio rispetto al motore e ai componenti effettivamente montati.
-      </span>
-     </p>
-     <div class="hero-actions">
-      <a class="button primary" href="#maintenance">
+      <a aria-current="true" data-language-choice="en" href="fiat500l-wiki.html" hreflang="en" lang="en">
+       English
+      </a>
+      <a data-language-choice="it" href="fiat500l-wiki-it.html" hreflang="it" lang="it">
+       Italiano
+      </a>
+      <button aria-pressed="false" data-language-choice="both" hidden="" type="button">
        <span class="ui-copy" data-ui-language="en" lang="en">
-        Plan your maintenance
+        Both languages
        </span>
        <span class="ui-copy" data-ui-language="it" lang="it">
-        Programma la manutenzione
+        Entrambe le lingue
        </span>
-      </a>
-      <a class="button" href="#diagnostics">
-       <span class="ui-copy" data-ui-language="en" lang="en">
-        Find a fault →
-       </span>
-       <span class="ui-copy" data-ui-language="it" lang="it">
-        Trova il guasto →
-       </span>
-      </a>
-     </div>
+      </button>
+     </nav>
+     <p aria-live="polite" id="language-status" role="status">
+     </p>
     </div>
-    <aside aria-label="Classic Fiat 500 L" class="model-panel" data-aria-label-en="Classic Fiat 500 L" data-aria-label-it="Fiat 500 L storica">
-     <span aria-hidden="true" class="model-wordmark">
-      500
-      <span>
-       L
-      </span>
-     </span>
-     <img class="model-car" src="assets/images/fiat500l-classic-illustration.png" width="1536" height="1024" alt="Illustration of a historic ivory Fiat 500 L with round headlights and tubular bumper guard" data-alt-en="Illustration of a historic ivory Fiat 500 L with round headlights and tubular bumper guard" data-alt-it="Illustrazione di una Fiat 500 L storica color avorio, con fari tondi e tubolare sul paraurti" decoding="async" fetchpriority="high">
-     <div class="model-facts">
-      <span>
-       1968–1972
-      </span>
-      <span class="ui-copy" data-ui-language="en" lang="en">
-       499.5 cm³ · Air cooled
-      </span>
-      <span class="ui-copy" data-ui-language="it" lang="it">
-       499,5 cm³ · Raffreddata ad aria
-      </span>
+    <div class="hero-inner wrap">
+     <div class="hero-copy">
+      <p class="hero-slogan">
+       <span class="ui-copy" data-ui-language="en" lang="en">
+        Small car.
+        <em>Lasting care.</em>
+       </span>
+       <span class="ui-copy" data-ui-language="it" lang="it">
+        Piccola auto.
+        <em>Grandi attenzioni.</em>
+       </span>
+      </p>
+      <h1 class="hero-subtitle" id="page-title">
+       <span class="ui-copy" data-ui-language="en" lang="en">
+        The Fiat 500 L owner guide
+       </span>
+       <span class="ui-copy" data-ui-language="it" lang="it">
+        La guida per il proprietario della Fiat 500 L
+       </span>
+      </h1>
+      <p>
+       <span class="ui-copy" data-ui-language="en" lang="en">
+        Know your car, find the fault, and tackle the next job with a clear plan. Everyday checks and deeper workshop guidance, all in one place.
+       </span>
+       <span class="ui-copy" data-ui-language="it" lang="it">
+        Conosci la tua auto, trova il guasto e affronta il prossimo lavoro con un piano chiaro. Controlli quotidiani e indicazioni di officina, tutti nello stesso posto.
+       </span>
+      </p>
+      <p class="model-note">
+       <span class="ui-copy" data-ui-language="en" lang="en">
+        For the historic rear-engined 500 L. Match every setting and replacement part to the engine and equipment actually fitted to your car.
+       </span>
+       <span class="ui-copy" data-ui-language="it" lang="it">
+        Per la 500 L storica con motore posteriore. Verifica ogni regolazione e ogni ricambio rispetto al motore e ai componenti effettivamente montati.
+       </span>
+      </p>
+      <div class="hero-actions">
+       <a class="cta" href="#maintenance">
+        <span class="ui-copy" data-ui-language="en" lang="en">
+         Plan your maintenance
+        </span>
+        <span class="ui-copy" data-ui-language="it" lang="it">
+         Programma la manutenzione
+        </span>
+       </a>
+       <a class="text-link" href="#diagnostics">
+        <span class="ui-copy" data-ui-language="en" lang="en">
+         Find a fault →
+        </span>
+        <span class="ui-copy" data-ui-language="it" lang="it">
+         Trova il guasto →
+        </span>
+       </a>
+      </div>
      </div>
-     <p>
-      <span class="ui-copy" data-ui-language="en" lang="en">
-       Understand the original. Care for the car you own.
+     <aside aria-label="Classic Fiat 500 L" class="model-panel" data-aria-label-en="Classic Fiat 500 L" data-aria-label-it="Fiat 500 L storica">
+      <span aria-hidden="true" class="model-wordmark">
+       500
+       <span>
+        L
+       </span>
       </span>
-      <span class="ui-copy" data-ui-language="it" lang="it">
-       Conosci l’originale. Cura la tua vettura.
-      </span>
-     </p>
-    </aside>
+      <img class="model-car" src="assets/images/fiat500l-classic-illustration.png" width="1536" height="1024" alt="Illustration of a historic ivory Fiat 500 L with round headlights and tubular bumper guard" data-alt-en="Illustration of a historic ivory Fiat 500 L with round headlights and tubular bumper guard" data-alt-it="Illustrazione di una Fiat 500 L storica color avorio, con fari tondi e tubolare sul paraurti" decoding="async" fetchpriority="high">
+      <div class="model-facts">
+       <span>
+        1968–1972
+       </span>
+       <span class="ui-copy" data-ui-language="en" lang="en">
+        499.5 cm³ · Air cooled
+       </span>
+       <span class="ui-copy" data-ui-language="it" lang="it">
+        499,5 cm³ · Raffreddata ad aria
+       </span>
+      </div>
+      <p>
+       <span class="ui-copy" data-ui-language="en" lang="en">
+        Understand the original. Care for the car you own.
+       </span>
+       <span class="ui-copy" data-ui-language="it" lang="it">
+        Conosci l’originale. Cura la tua vettura.
+       </span>
+      </p>
+     </aside>
+    </div>
    </section>
-   <section aria-labelledby="quick-title" class="quick-start">
+   <section aria-labelledby="quick-title" class="quick-start wrap">
     <div>
-     <p class="eyebrow">
+     <p class="label">
       <span class="ui-copy" data-ui-language="en" lang="en">
        WHAT ARE YOU DOING TODAY?
       </span>
@@ -199,10 +200,10 @@
      </p>
      <h2 id="quick-title">
       <span class="ui-copy" data-ui-language="en" lang="en">
-       Start with the job.
+       Start with the <em>job.</em>
       </span>
       <span class="ui-copy" data-ui-language="it" lang="it">
-       Parti dal lavoro da fare.
+       Parti dal <em>lavoro da fare.</em>
       </span>
      </h2>
     </div>
@@ -281,7 +282,7 @@
      </a>
     </div>
    </section>
-   <aside class="safety-note">
+   <aside class="safety-note wrap">
     <strong>
      <span class="ui-copy" data-ui-language="en" lang="en">
       Stop before troubleshooting
@@ -299,7 +300,7 @@
      </span>
     </p>
    </aside>
-   <div class="guide-layout">
+   <div class="guide-layout wrap">
     <aside class="guide-sidebar">
      <nav aria-label="Guide topics" data-aria-label-en="Guide topics" data-aria-label-it="Argomenti della guida">
       <p class="eyebrow">
@@ -405,7 +406,7 @@
        </span>
       </span>
      </a>
-     <a class="back-top" href="#page-title">
+     <a class="back-top" href="#main">
       <span class="ui-copy" data-ui-language="en" lang="en">
        Back to top ↑
       </span>
@@ -425,6 +426,7 @@
          Cerca una procedura o un componente
         </span>
        </label>
+       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>
        <input autocomplete="off" data-placeholder-en="Try: idle, Weber, battery…" data-placeholder-it="Prova: minimo, Weber, batteria…" id="guide-search" placeholder="Try: idle, Weber, battery…" type="search"/>
        <button id="clear-search" type="button">
         <span class="ui-copy" data-ui-language="en" lang="en">
@@ -437,6 +439,7 @@
       </div>
       <div class="reading-tools">
        <button id="expand-all" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
         <span class="ui-copy" data-ui-language="en" lang="en">
          Expand all
         </span>
@@ -445,6 +448,7 @@
         </span>
        </button>
        <button id="collapse-all" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
         <span class="ui-copy" data-ui-language="en" lang="en">
          Collapse all
         </span>
@@ -453,6 +457,7 @@
         </span>
        </button>
        <button id="print-guide" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>
         <span class="ui-copy" data-ui-language="en" lang="en">
          Print guide
         </span>
@@ -11472,7 +11477,7 @@
    </div>
   </main>
   <div class="studio-shell" data-component="footer">
-  <footer class="site-footer">
+  <footer class="guide-fallback wrap">
    <p>
     <span class="ui-copy" data-ui-language="en" lang="en">
      Fiat 500 L owner guide · romitagl.com

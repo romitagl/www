@@ -1,20 +1,22 @@
-# Shared personal workspace theme
+# Studio on romitagl.com
 
-The local candidate ports the reviewed A sidebar/layout, B headline and PDF tool spotlight, and charcoal/lime palette to romitagl.com and Web Tools. Teal and amber replace the prototype's purple. Nothing is published automatically; the owner reviews locally before authorizing an upstream push.
+The homepage and interior pages share the paper background, gold accents, Bodoni Moda headings and DM Sans text. The standalone Vespa and FIAT experiences keep their own presentation. Review locally before publishing any change.
 
-## Ownership and modules
+## Styles and navigation
 
-- `css/theme-tokens.css` is the canonical palette, typography, and sidebar width. `node scripts/sync-theme.mjs` copies the tokens into `../web-tools/src/css/theme-tokens.css`, which is committed with that independent repository. `--check` verifies parity when both repositories are available. Neither production site depends on runtime requests to the other for styling.
-- `css/studio.css` is a small entry point. `site-shell.css` owns shared sidebar, mobile navigation, footer, focus behavior, and the legacy token aliases used by existing feature styles. `site-content.css` adapts Wiki, About, Privacy, Fitness, guides, and experimental pages.
-- `components.js` owns the main site's navigation/footer directory and bilingual navigation copy. Page content remains static and all established URLs and section hashes remain stable.
-- `css/home.css` and `assets/js/home.js` own homepage presentation and progressive search/category filtering. All tool links work without JavaScript.
-- `../web-tools/src/toolCatalog.js` is the source for tool names, URLs, descriptions, categories, and search terms. After changing it, run `node scripts/sync-tool-catalog.mjs` from `www`. This refreshes the homepage cards, filters, count, structured data, and shared navigation. Commit the generated `index.html` and `components.js` with the parent-site update. The two sites deploy independently from their own repositories.
-- `assets/js/wiki.js` owns the previously inline Wiki renderer, tabs, filters, caching, and section controls. Marked, URL handling, sanitization, SAE topic navigation, and unrestricted expanded section height are retained.
-- `fiat500L.html` is protected and restored byte-for-byte to its original standalone version. It must never be changed by whole-site redesigns, shared themes, navigation migrations, refactors, or preview-time rewriting. Only an explicit request naming this page authorizes changes. Its SHA-256 is `9091a32fbe1acae0a4d023d6e479d14a49104318e8c0d7f708b89dc1736b2cd4`.
-- The guide source remains `fiat500l-wiki.html`; never hand-edit its generated Italian counterpart. Both retain 114 sections, translated navigation, search, print controls, internal links, and locale metadata.
-- Web Tools keeps its React catalog and processing code. `src/components/SiteNavigation.jsx` owns its sidebar; `Layout.jsx` owns every tool workspace header/footer. `src/css/site-shell.css` owns their geometry; `theme-adapters.css` handles shared surfaces/contrast. White QR output surfaces and actual media content retain their functional colors.
+- Load `css/studio.css` first. It declares the fonts, palette, breakpoints, page width, headings and common links. It imports `css/site-shell.css` for the masthead, menus and footer.
+- Load each page’s stylesheet next. The Wiki and FIAT guides have their own reading layouts and print rules. The two unlisted coding demos share `css/site-content.css`, with additional rules for the Matrix lab in `css/matrix-lab.css`.
+- The homepage uses static navigation and tool links. `assets/js/home.js` handles search and filtering. `assets/js/home-layout.js` handles the mobile menu and list or grid controls.
+- `components.js` fills the navigation and footer on interior pages. The guide language switch also updates those menus. The Wiki and Rider Fit keep their own fragment navigation.
+- `assets/js/wiki.js` renders Markdown using the local Marked library, sanitizes content and builds the topic index. Search matches individual quotes and list entries. Heading matches include their subsections. Expanded articles have no height limit.
+- `fiat500l-wiki.html` is the bilingual source. Run `node scripts/build-fiat500l-locales.mjs` after edits to refresh its directory and generate `fiat500l-wiki-it.html`.
+- The protected `fiat500L.html` experience is independent of the owner guides. Keep it out of shared layout changes and preview rewriting. Its original SHA-256 is `9091a32fbe1acae0a4d023d6e479d14a49104318e8c0d7f708b89dc1736b2cd4`.
 
-Experimental Matrix files were already local/untracked and remain unpromoted. They inherit the shared shell; they are not newly linked from the public navigation.
+## Independent sites
+
+- `../web-tools/src/toolCatalog.js` supplies tool names, URLs, descriptions, categories and search terms. Run `node scripts/sync-tool-catalog.mjs` in `www` after catalog changes. This refreshes `index.html` and the generated link block in `components.js`.
+- Web Tools keeps its own layout and build. `css/theme-tokens.css` and `scripts/sync-theme.mjs` still supply its palette. Studio pages use the variables in `css/studio.css`.
+- Web Games is reached through the existing Word Association Challenge link.
 
 ## Local review
 
@@ -36,6 +38,6 @@ python3 scripts/check-site-links.py --report /tmp/site-link-audit.json
 python3 scripts/preview-site.py
 ```
 
-Open `http://127.0.0.1:8766/__review/` for the review directory. The main site is on port 8766 and built Web Tools on 8767. The preview server binds only to loopback. Its injected, preview-only script routes links between these two domains to localhost and serves local `www-wiki` Markdown snapshots. Production source URLs and canonical metadata are untouched. Third-party links and the Website Scraper still use the internet. Rebuild Web Tools after editing its source; the main site serves directly from the checkout.
+Open [the local review directory](http://127.0.0.1:8766/__review/) in Chrome or the ChatGPT in-app browser. Select a page name for the full layout or **Phone** to load it at up to 390 pixels wide. The review directory is served only by the local preview script.
 
-DOM tests exercise the actual shared components, homepage filtering, responsive-menu controls, active links, both guide locales, and an exact checksum guard for the protected FIAT experience page. Existing Wiki/Fitness checks and the Web Tools build remain required. Browser automation was unavailable in the editing session; responsive visual layout and real browser media/camera/file workflows need the owner's local review. The existing Web Tools browser suite is updated for the new navigation and can be run with `npm run test:e2e` where browser testing is available.
+The server binds to loopback. The main site on port 8766 serves the checkout directly and Web Tools on 8767 serves its existing build. A preview-only script routes links between these two sites and loads local Markdown snapshots from `../www-wiki`. External destinations and third-party media may still access the internet. The protected FIAT experience is served unchanged.

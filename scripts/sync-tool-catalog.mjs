@@ -42,17 +42,16 @@ function escapeHtml(text) {
 
 function renderCard(tool) {
   const category = escapeHtml(tool.label);
-  return `            <a class="tool" data-category="${category}" data-search="${escapeHtml(tool.tags.join(' '))}" href="${escapeHtml(tool.url)}">
-              <div class="tool-top">
-                <span class="tool-icon">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[tool.icon] ?? icons.FileText}</svg>
-                </span>
-                <span class="arrow">↗</span>
-              </div>
-              <h3>${escapeHtml(tool.name)}</h3>
-              <p>${escapeHtml(tool.description)}</p>
-              <small>${category}</small>
-            </a>`;
+  return `        <a class="tool" data-category="${category}" data-search="${escapeHtml(tool.tags.join(' '))}" href="${escapeHtml(tool.url)}">
+          <div class="tool-top">
+            <span class="tool-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[tool.icon] ?? icons.FileText}</svg>
+            </span>
+          </div>
+          <h3>${escapeHtml(tool.name)}</h3>
+          <p>${escapeHtml(tool.description)}</p>
+          <small>${category}</small>
+        </a>`;
 }
 
 function updateSection(source, opening, closing, update) {
@@ -68,7 +67,7 @@ const preferredOrder = ['Documents', 'Media', 'QR codes', 'Network', 'Experiment
 const filterLabels = ['All', ...[...new Set([...preferredOrder, ...labels])].filter(label => labels.has(label))];
 const filters = filterLabels.map(label => {
   const text = label === 'Experimental · Beta' ? 'Experimental' : label;
-  return `              <button type="button" data-filter="${escapeHtml(label)}" aria-pressed="${label === 'All'}">${escapeHtml(text)}</button>`;
+  return `          <button type="button" data-filter="${escapeHtml(label)}" aria-pressed="${label === 'All'}">${escapeHtml(text)}</button>`;
 });
 
 let updatedHome = updateSection(home, '<script id="homepage-schema" type="application/ld+json">', '</script>', content => {
@@ -77,9 +76,9 @@ let updatedHome = updateSection(home, '<script id="homepage-schema" type="applic
   const json = JSON.stringify(schema, null, 2).replaceAll('<', '\\u003c');
   return `\n${json.split('\n').map(line => `    ${line}`).join('\n')}\n  `;
 });
-updatedHome = updateSection(updatedHome, '<span class="pill" data-tool-count>', '</span>', () => `${catalog.length} free browser tools ↗`);
-updatedHome = updateSection(updatedHome, '<!-- BEGIN GENERATED TOOL FILTERS -->', '<!-- END GENERATED TOOL FILTERS -->', () => `\n${filters.join('\n')}\n              `);
-updatedHome = updateSection(updatedHome, '<!-- BEGIN GENERATED TOOL CARDS -->', '<!-- END GENERATED TOOL CARDS -->', () => `\n${catalog.map(renderCard).join('\n')}\n            `);
+updatedHome = updateSection(updatedHome, 'data-tool-count>', '</span>', () => `${catalog.length} free browser tools`);
+updatedHome = updateSection(updatedHome, '<!-- BEGIN GENERATED TOOL FILTERS -->', '<!-- END GENERATED TOOL FILTERS -->', () => `\n${filters.join('\n')}\n          `);
+updatedHome = updateSection(updatedHome, '<!-- BEGIN GENERATED TOOL CARDS -->', '<!-- END GENERATED TOOL CARDS -->', () => `\n${catalog.map(renderCard).join('\n')}\n        `);
 
 const navigation = catalog.map(({ name, url, experimental }) => {
   const label = experimental ? `${name} · Beta` : name;

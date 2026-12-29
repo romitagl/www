@@ -44,10 +44,13 @@ PREVIEW_SCRIPT = '''<script>
 
 
 def review_index():
-    pages = [('Homepage', '/'), ('Knowledge Wiki', '/wiki.html'), ('Motors / SAE', '/wiki.html#motors'),
-             ('Rider Fit', '/fitness.html'), ('FIAT guide · EN', '/fiat500l-wiki.html'),
-             ('Guida FIAT · IT', '/fiat500l-wiki-it.html'), ('FIAT experience', '/fiat500L.html'),
-             ('About & contact', '/about.html'), ('Privacy', '/privacy.html'), ('Programming lab', '/programming.html')]
+    pages = [('Homepage', '/'), ('About & contact', '/about.html'), ('Privacy', '/privacy.html'),
+             ('Wiki · Wisdom', '/wiki.html'), ('Wiki · Resources', '/wiki.html#resources'),
+             ('Wiki · Motors', '/wiki.html#motors'), ('Fiat 500 L guide · EN', '/fiat500l-wiki.html'),
+             ('Guida Fiat 500 L · IT', '/fiat500l-wiki-it.html'), ('Rider Fit', '/fitness.html'),
+             ('Exercise library', '/fitness.html#library'), ('My progress', '/fitness.html#progress'),
+             ('Programming challenge', '/programming.html'), ('Matrix animation lab', '/matrix-lab.html')]
+    standalone = [('Giallo ’68 · Vespa 50 L', '/vespa50L.html'), ('FIAT experience', '/fiat500L.html')]
     homepage = (WWW / 'index.html').read_text(encoding='utf-8')
     schema = re.search(r'<script\b[^>]*\sid="homepage-schema"[^>]*>(.*?)</script>', homepage, re.DOTALL)
     if not schema:
@@ -61,11 +64,50 @@ def review_index():
 
     def links(items, port):
         return ''.join(
-            f'<a href="http://127.0.0.1:{port}{escape(path)}">{escape(title)} <span>↗</span></a>'
+            f'<div><a href="http://127.0.0.1:{port}{escape(path)}">{escape(title)} ↗</a>'
+            f'<button type="button" aria-label="Phone preview of {escape(title)}">Phone</button></div>'
             for title, path in items
         )
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local site review</title>
-<style>*{{box-sizing:border-box}}body{{margin:0;background:#101217;color:#f3f5fa;font:15px/1.6 system-ui,sans-serif}}main{{max-width:1050px;margin:auto;padding:48px 24px}}h1{{font-size:clamp(2.3rem,5vw,3.5rem);line-height:1.1;letter-spacing:-.055em}}p{{color:#a8afbd;max-width:740px}}.badge{{color:#c5f277;font-size:12px}}.columns{{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}}section{{padding:24px;border:1px solid #303540;border-radius:16px;background:#191c23}}h2{{font-size:20px;margin-top:0}}a{{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #303540;color:#f3f5fa;text-decoration:none}}a:hover,a:focus-visible{{color:#c5f277}}small{{display:block;color:#a8afbd;margin-top:28px}}@media(max-width:650px){{.columns{{grid-template-columns:1fr}}}}</style></head><body><main><span class="badge">LOCAL REVIEW · UNPUBLISHED</span><h1>Ready to explore.</h1><p>The approved sidebar layout, B's headline and tool spotlight, charcoal surfaces, lime actions, and teal/amber accents across romitagl.com and Web Tools.</p><p>Links between these two sites stay on the local versions. Wiki text uses the local Wiki snapshots. File tools run locally; external service links and the Website Scraper still access the internet when used.</p><div class="columns"><section><h2>Personal site</h2>{links(pages, PORTS['site'])}</section><section><h2>Web Tools</h2>{links(tools, PORTS['tools'])}</section></div><small>Resize your browser to review mobile layouts. No changes have been pushed or published. Rebuild Web Tools after editing its React/CSS source.</small></main></body></html>'''
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio · Local review</title>
+<link rel="stylesheet" href="http://127.0.0.1:8766/css/studio.css">
+<style>
+main {{max-width:70rem; padding-block:var(--section)}}
+h1 {{margin:1rem 0 2.5rem}}
+.columns {{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:3rem 8%}}
+h2 {{font-size:2rem; margin-bottom:1.25rem}}
+section + section {{margin-top:2rem}}
+section div, form {{display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--line)}}
+a {{padding-block:.75rem; flex:1}}
+button {{padding:.65rem .25rem; color:var(--accent); font-size:.875rem}}
+a:hover,button:hover {{text-decoration:underline}}
+dialog {{border:0; background:var(--paper); color:var(--ink); padding:0; max-width:100%; max-height:100%}}
+dialog::backdrop {{background:#21180fd9}}
+form {{padding-inline:1rem}}
+iframe {{display:block; border:0; width:min(390px,100vw); height:min(844px,100dvh - 4rem)}}
+small {{display:block; margin-top:2rem; color:var(--muted)}}
+</style></head>
+<body><main class="wrap"><p class="label">Local review · Unpublished</p><h1>Studio <em>preview.</em></h1>
+<div class="columns"><section><h2>Personal site</h2>{links(pages, PORTS['site'])}</section>
+<div><section><h2>Standalone pages</h2>{links(standalone, PORTS['site'])}</section>
+<section><h2>Web Tools</h2>{links(tools, PORTS['tools'])}</section></div></div>
+<small>The Wiki uses local snapshots. Web Tools uses the existing local build. External links and the Website Scraper can access the internet.</small>
+</main>
+<dialog aria-label="Phone preview"><form method="dialog"><strong></strong><button>Close ×</button></form>
+<iframe title="Phone preview"></iframe></dialog>
+<script>
+const dialog = document.querySelector('dialog');
+const frame = dialog.querySelector('iframe');
+document.querySelectorAll('section button').forEach(button => button.onclick = () => {{
+  const link = button.previousElementSibling;
+  dialog.querySelector('strong').textContent = link.textContent.replace(' ↗', '');
+  frame.src = link.href;
+  dialog.showModal();
+}});
+dialog.onclose = () => frame.removeAttribute('src');
+</script>
+</body></html>'''
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
