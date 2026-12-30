@@ -1,20 +1,25 @@
 /* Canonical cross-site theme. Run scripts/sync-theme.mjs after editing. */
+@import url('studio.css');
+
+/* Web Tools uses the Studio palette plus distinct colors for action and status text. */
 :root {
-  color-scheme: dark;
-  --site-bg: #101217;
-  --site-surface: #191c23;
-  --site-raised: #222831;
-  --site-text: #f3f5fa;
-  --site-muted: #a8afbd;
-  --site-line: #303540;
-  --site-accent: #c5f277;
-  --site-accent-hover: #d9ffaa;
-  --site-on-accent: #172010;
-  --site-teal: #79d5cb;
-  --site-teal-surface: #182b2b;
-  --site-amber: #f6b78a;
-  --site-amber-surface: #2c221d;
-  --site-green-surface: #202b1c;
-  --site-font: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --site-sidebar-width: 250px;
+  color-scheme: light;
+  --site-bg: var(--paper);
+  --site-surface: #fffdf8;
+  --site-raised: var(--shade);
+  --site-text: var(--ink);
+  --site-muted: var(--muted);
+  --site-line: var(--line);
+  --site-accent: var(--gold);
+  --site-accent-hover: #ffda8b;
+  --site-on-accent: var(--contrast);
+  --site-link: #915608;
+  --site-highlight: var(--highlight);
+  --site-teal: #236453;
+  --site-teal-surface: #e6efe9;
+  --site-amber: #874907;
+  --site-amber-surface: #fff0cf;
+  --site-green-surface: #e6efe9;
+  --site-font: var(--sans);
+  --site-serif: var(--serif);
 }
