@@ -15,7 +15,7 @@ The homepage and interior pages share the paper background, gold accents, Bodoni
 ## Independent sites
 
 - `../web-tools/src/toolCatalog.js` supplies tool names, URLs, descriptions, categories and search terms. Run `node scripts/sync-tool-catalog.mjs` in `www` after catalog changes. This refreshes `index.html` and the generated link block in `components.js`.
-- Web Tools keeps its own layout and build. `css/theme-tokens.css` and `scripts/sync-theme.mjs` still supply its palette. Studio pages use the variables in `css/studio.css`.
+- Web Tools has an independent React build and its own imagery. Run `node scripts/sync-theme.mjs` to copy the Studio and navigation styles, Web Tools palette aliases, fonts and licenses into that repository. Use `--check` to verify the copies.
 - Web Games is reached through the existing Word Association Challenge link.
 
 ## Local review
